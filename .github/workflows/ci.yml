@@ -78,7 +78,7 @@ jobs:
         run: |
           flutter create --template=app --platforms=android --org com.example app
           cd app
-          flutter pub add "verifner_flutter:{\"path\":\"$GITHUB_WORKSPACE\"}"
+          dart pub add "verifner_flutter:{\"path\":\"$GITHUB_WORKSPACE\"}"
           # The plugin needs Android 7 (API 24), above older templates' floor.
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle*
       - name: Build
