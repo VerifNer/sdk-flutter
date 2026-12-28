@@ -11,6 +11,7 @@
 // The screens follow @verifner/web: welcome, document, how to prepare it,
 // the camera, a check of each photo, the selfie, then sending.
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
@@ -631,7 +632,7 @@ class _VerifNerFlowState extends State<VerifNerFlow> {
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _report());
     final systemDark =
-        MediaQuery.maybePlatformBrightnessOf(context) == Brightness.dark;
+        MediaQuery.maybePlatformBrightnessOf(context) == ui.Brightness.dark;
     final pal = palette(widget.theme,
         systemDark: systemDark, brand: _brand, appearance: widget.appearance);
     final back = _history.isNotEmpty ? _goBack : null;
