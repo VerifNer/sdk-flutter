@@ -1,4 +1,4 @@
-# sdk-flutter
+# flutter-sdk
 
 `verifner_flutter`: guided document and selfie capture for the VerifNer
 verification API. The Flutter counterpart of `@verifner/web` and

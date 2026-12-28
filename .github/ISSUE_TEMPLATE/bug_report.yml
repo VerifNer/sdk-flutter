@@ -12,7 +12,7 @@ body:
         **Please fill the following carefully before opening a new issue ❗**
         *(Your issue may be closed if it doesn't provide the required pieces of information)*
 
-        ⚠️ This issue is public. Never paste a key, a client token, a session or verification id, or a photo of a real identity document or face. Use a test key and synthetic images. Security issues go through [SECURITY.md](https://github.com/VerifNer/sdk-flutter/blob/main/SECURITY.md).
+        ⚠️ This issue is public. Never paste a key, a client token, a session or verification id, or a photo of a real identity document or face. Use a test key and synthetic images. Security issues go through [SECURITY.md](https://github.com/VerifNer/flutter-sdk/blob/main/SECURITY.md).
   - type: checkboxes
     attributes:
       label: Before submitting a new issue
