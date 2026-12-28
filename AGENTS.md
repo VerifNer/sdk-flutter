@@ -41,7 +41,9 @@ internet to read.
   reference for behaviour: the client's retries and timeouts, the quality
   thresholds, the copy (French is the master) and the flow. Its tests are
   ported here with the same names; a change there usually belongs here too,
-  and the reverse.
+  and the reverse. The copy, the country table and the face cascade are
+  generated from it (`tool/sync_from_react_native.mjs`): never edit
+  `lib/src/l10n/copy.dart` or `lib/src/core/country_data.dart` by hand.
 - Never log, print or put in an exception message what a document says or
   what the person is: `toString()` of a key or chip data never shows values.
 - Pure logic lives in `lib/src/core/` and `lib/src/api/` with tests in
