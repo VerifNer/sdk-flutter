@@ -90,7 +90,7 @@ dependencies {
         implementation("org.jmrtd:jmrtd:0.7.42")
         implementation("net.sf.scuba:scuba-sc-android:0.0.26")
         // PACE needs brainpool curves the platform's cut-down provider does not have.
-        implementation("org.bouncycastle:bcprov-jdk18on:1.79")
+        implementation("org.bouncycastle:bcprov-jdk18on:1.87")
     }
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 }
