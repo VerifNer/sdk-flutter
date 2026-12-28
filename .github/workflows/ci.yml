@@ -134,3 +134,9 @@ jobs:
       - name: Build the example
         working-directory: example
         run: flutter build ios --simulator --debug --no-codesign
+      - name: The NFC library only with the reader on
+        working-directory: example/ios
+        run: |
+          if grep -q NFCPassportReader Podfile.lock; then has=true; else has=false; fi
+          echo "NFCPassportReader installed: $has"
+          test "$has" = "${{ matrix.nfc }}"
