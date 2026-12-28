@@ -27,7 +27,7 @@ SPEC CHECKSUMS:
   camera_avfoundation: 769d252259fa21e39ada7399c9dc9c0921af8165
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   integration_test: 252f60fa39af5e17c3aa9899d35d908a0721b573
-  verifner_flutter: 5464eb187c8272e8eafec64843cbd9fce662f405
+  verifner_flutter: a5c26f97af371b76b24b8fba3e3e872924e7f7d2
 
 PODFILE CHECKSUM: 3c63482e143d1b91d2d2560aee9fb04ecc74ac7e
 

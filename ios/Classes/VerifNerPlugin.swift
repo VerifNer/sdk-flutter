@@ -1,8 +1,12 @@
 import Flutter
 import Foundation
 
-/// The package's native side: the photo work of `VerifNerImage`, off the main thread.
+/// The package's native side: the photo work of `VerifNerImage`, off the
+/// main thread, and the NFC chip reader (`VerifNerNfc`), a stub unless the app
+/// turned it on.
 public class VerifNerPlugin: NSObject, FlutterPlugin {
+  private static let nfc = VerifNerNfc()
+
   // One at a time, in order: the clean-up below runs before any crop.
   private let queue = DispatchQueue(label: "com.verifner.flutter.image")
 
@@ -12,6 +16,12 @@ public class VerifNerPlugin: NSObject, FlutterPlugin {
     let instance = VerifNerPlugin()
     instance.queue.async { VerifNerImage.clear() }
     registrar.addMethodCallDelegate(instance, channel: channel)
+
+    FlutterMethodChannel(name: "com.verifner.flutter/nfc", binaryMessenger: registrar.messenger())
+      .setMethodCallHandler { call, result in nfc.handle(call, result: result) }
+    FlutterEventChannel(
+      name: "com.verifner.flutter/nfc/progress", binaryMessenger: registrar.messenger()
+    ).setStreamHandler(nfc)
   }
 
   private func number(_ args: [String: Any], _ key: String) throws -> Double {

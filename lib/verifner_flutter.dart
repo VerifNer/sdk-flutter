@@ -25,8 +25,10 @@ export 'src/api/client.dart'
         uploadStall;
 export 'src/api/errors.dart';
 export 'src/api/types.dart';
+export 'src/core/flow.dart' show NfcState;
 export 'src/core/liveness.dart';
 export 'src/core/retry.dart' show RetryReason;
 export 'src/nfc/chip_data.dart';
+export 'src/nfc/chip_reader.dart';
 export 'src/nfc/mrz_key.dart';
 export 'src/version.dart';

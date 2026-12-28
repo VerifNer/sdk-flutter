@@ -38,6 +38,13 @@ id and a one-time client token, never a secret key.
   stream, upright whatever the sensor's orientation; liveness frames are
   encoded in memory and never written to disk. Uses the official `camera`
   plugin (from 0.11.1, so Flutter 3.27 still works).
+- The NFC chip reader (`ChipReader`): passports and ID cards with a chip,
+  opened with PACE or BAC, EF.SOD, EF.DG1 and the portrait read untouched
+  for the API to authenticate. The React Native SDK's native code. Off by
+  default: an app turns it on with `verifnerNfcEnabled=true` (Android) and
+  `$VerifNerNfcEnabled = true` (iOS Podfile); without it the app carries no
+  reader, no extra dependency, no NFC permission, and keeps its iOS minimum.
+  See [docs/nfc.md](docs/nfc.md).
 
 [Unreleased]: https://github.com/VerifNer/sdk-flutter/compare/v0.1.0-alpha.1...HEAD
 [0.1.0-alpha.1]: https://github.com/VerifNer/sdk-flutter/releases/tag/v0.1.0-alpha.1

@@ -54,13 +54,18 @@ jobs:
   # tests. The on-device tests (example/integration_test) need an emulator:
   # run them before a release.
   android:
-    name: android (${{ matrix.flutter }})
+    name: android (${{ matrix.flutter }}${{ matrix.nfc && ', nfc' || '' }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         flutter: ['3.27.x', 'stable']
+        nfc: [false]
+        include:
+          # The NFC reader turned on, as docs/nfc.md says.
+          - flutter: stable
+            nfc: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The runner's default Java is newer than some Gradle versions accept.
@@ -81,22 +86,57 @@ jobs:
           dart pub add "verifner_flutter:{\"path\":\"$GITHUB_WORKSPACE\"}"
           # The plugin needs Android 7 (API 24), above older templates' floor.
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle*
+      - name: Turn the NFC reader on
+        if: matrix.nfc
+        working-directory: ${{ runner.temp }}/app/android
+        run: |
+          echo "verifnerNfcEnabled=true" >> gradle.properties
+          python3 - <<'PY'
+          p = "app/build.gradle.kts"
+          s = open(p).read()
+          rule = '    packaging {\n        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"\n    }\n'
+          open(p, "w").write(s.replace("android {\n", "android {\n" + rule, 1))
+          PY
       - name: Build
         working-directory: ${{ runner.temp }}/app
         run: flutter build apk --debug
+      - name: The NFC permission only with the reader on
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          if "$aapt2" dump permissions build/app/outputs/flutter-apk/app-debug.apk | grep -q android.permission.NFC; then has=true; else has=false; fi
+          echo "NFC permission: $has"
+          test "$has" = "${{ matrix.nfc }}"
       - name: JVM tests
         working-directory: ${{ runner.temp }}/app/android
         run: ./gradlew :verifner_flutter:testDebugUnitTest
 
   ios:
+    name: ios${{ matrix.nfc && ' (nfc)' || '' }}
     runs-on: macos-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        nfc: [false, true]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           cache: true
+      - name: Turn the NFC reader on
+        if: matrix.nfc
+        working-directory: example/ios
+        run: |
+          sed -i '' "s/^# platform :ios, '[0-9.]*'/platform :ios, '15.0'/" Podfile
+          { echo '$VerifNerNfcEnabled = true'; cat Podfile; } > Podfile.new && mv Podfile.new Podfile
       - name: Build the example
         working-directory: example
         run: flutter build ios --simulator --debug --no-codesign
+      - name: The NFC library only with the reader on
+        working-directory: example/ios
+        run: |
+          if grep -q NFCPassportReader Podfile.lock; then has=true; else has=false; fi
+          echo "NFCPassportReader installed: $has"
+          test "$has" = "${{ matrix.nfc }}"
