@@ -25,10 +25,19 @@ jobs:
       - run: flutter pub get
       - run: flutter pub get
         working-directory: example
+      - run: dart pub get
+        working-directory: example/server
       - name: Formatting
         run: dart format --output=none --set-exit-if-changed .
       - name: Analysis
         run: flutter analyze --fatal-infos
+      # What pub.dev would refuse or warn about (layout, pubspec, size),
+      # before a release finds it.
+      - name: Publish dry run
+        run: flutter pub publish --dry-run
+      - name: Example server tests
+        run: dart test
+        working-directory: example/server
 
   test:
     name: test (${{ matrix.flutter }})
@@ -63,7 +72,7 @@ jobs:
         flutter: ['3.27.x', 'stable']
         nfc: [false]
         include:
-          # The NFC reader turned on, as docs/nfc.md says.
+          # The NFC reader turned on, as doc/nfc.md says.
           - flutter: stable
             nfc: true
     steps:

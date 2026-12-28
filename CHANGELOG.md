@@ -44,7 +44,7 @@ id and a one-time client token, never a secret key.
   default: an app turns it on with `verifnerNfcEnabled=true` (Android) and
   `$VerifNerNfcEnabled = true` (iOS Podfile); without it the app carries no
   reader, no extra dependency, no NFC permission, and keeps its iOS minimum.
-  See [docs/nfc.md](docs/nfc.md).
+  See [doc/nfc.md](doc/nfc.md).
 - `VerifNerFlow`, the guided flow as one widget, the counterpart of the
   React Native SDK's `<VerifNerFlow>`: welcome and consent, the issuing
   country and the document, how to prepare it, the camera with its guide and
@@ -60,6 +60,13 @@ id and a one-time client token, never a secret key.
   background.
 - A little native code to open the app's settings (after the camera was
   refused), the NFC settings, and an https link (the privacy policy).
+- Documentation in English and French: the README, an integration guide
+  from the first session to going live, the reference of every parameter
+  and error, and an OWASP MASVS (MAS-L1) self-assessment.
+- `example/`: Nafa, a fictional fintech app with its Dart server, the whole
+  loop: the server opens the session, the app shows the flow in its own
+  colours, the signed webhook updates the account, and a developer panel
+  shows each step.
 
 [Unreleased]: https://github.com/VerifNer/sdk-flutter/compare/v0.1.0-alpha.1...HEAD
 [0.1.0-alpha.1]: https://github.com/VerifNer/sdk-flutter/releases/tag/v0.1.0-alpha.1

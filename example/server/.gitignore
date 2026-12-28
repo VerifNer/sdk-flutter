@@ -1,0 +1,3 @@
+# The webhook endpoint's signing secret, written when PUBLIC_URL is set.
+.webhook.json
+.dart_tool/

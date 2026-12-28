@@ -193,7 +193,7 @@ class VerifNerFlow extends StatefulWidget {
   final String? flags;
 
   /// After the document photos, read the document's chip over NFC and send
-  /// it with them. Needs the app built with the NFC reader (docs/nfc.md).
+  /// it with them. Needs the app built with the NFC reader (doc/nfc.md).
   final NfcPolicy nfc;
 
   /// Offer photos from the gallery for the document (never the selfie),

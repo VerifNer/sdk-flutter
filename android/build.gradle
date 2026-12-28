@@ -2,7 +2,7 @@
 // (VerifNerImage), always built, and the NFC chip reader, which an app turns
 // on with
 //   verifnerNfcEnabled=true
-// in its android/gradle.properties (see docs/nfc.md). Off, the default, only
+// in its android/gradle.properties (see doc/nfc.md). Off, the default, only
 // a stub is compiled: no reader, no extra dependency, no NFC permission, and
 // `ChipReader.availability()` answers unavailable. The same switch as the
 // React Native SDK's.
