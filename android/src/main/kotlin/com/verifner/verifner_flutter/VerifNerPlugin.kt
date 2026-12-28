@@ -3,14 +3,24 @@ package com.verifner.verifner_flutter
 import android.os.Handler
 import android.os.Looper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.embedding.engine.plugins.activity.ActivityAware
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
-/** The package's native side: the photo work of [VerifNerImage], off the main thread. */
-class VerifNerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
+/**
+ * The package's native side: the photo work of [VerifNerImage], off the main
+ * thread, and the NFC chip reader ([VerifNerNfc]), a stub unless the app
+ * turned it on.
+ */
+class VerifNerPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
+    private var nfcMethods: MethodChannel? = null
+    private var nfcEvents: EventChannel? = null
+    private var nfc: VerifNerNfc? = null
     private var image: VerifNerImage? = null
     // One at a time, in order: the clean-up below runs before any crop.
     private var worker: ExecutorService? = null
@@ -23,11 +33,35 @@ class VerifNerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         channel = MethodChannel(binding.binaryMessenger, "com.verifner.flutter/image").apply {
             setMethodCallHandler(this@VerifNerPlugin)
         }
+        val reader = VerifNerNfc(binding.applicationContext)
+        nfc = reader
+        nfcMethods = MethodChannel(binding.binaryMessenger, "com.verifner.flutter/nfc").apply { setMethodCallHandler(reader) }
+        nfcEvents = EventChannel(binding.binaryMessenger, "com.verifner.flutter/nfc/progress").apply { setStreamHandler(reader) }
+    }
+
+    override fun onAttachedToActivity(binding: ActivityPluginBinding) {
+        nfc?.activity = binding.activity
+    }
+
+    override fun onDetachedFromActivityForConfigChanges() {
+        nfc?.activity = null
+    }
+
+    override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) = onAttachedToActivity(binding)
+
+    override fun onDetachedFromActivity() {
+        nfc?.activity = null
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel?.setMethodCallHandler(null)
         channel = null
+        nfcMethods?.setMethodCallHandler(null)
+        nfcMethods = null
+        nfcEvents?.setStreamHandler(null)
+        nfcEvents = null
+        nfc?.dispose()
+        nfc = null
         worker?.shutdown()
         worker = null
         image = null
