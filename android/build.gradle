@@ -87,7 +87,7 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 dependencies {
     if (nfcEnabled) {
         // ICAO 9303 on Android: BAC, PACE and secure messaging. LGPL-3.0, used as a library.
-        implementation("org.jmrtd:jmrtd:0.7.42")
+        implementation("org.jmrtd:jmrtd:0.8.11")
         implementation("net.sf.scuba:scuba-sc-android:0.0.26")
         // PACE needs brainpool curves the platform's cut-down provider does not have.
         implementation("org.bouncycastle:bcprov-jdk18on:1.79")
