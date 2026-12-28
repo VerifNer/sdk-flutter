@@ -1,7 +1,7 @@
 # verifner_flutter
 
 [![pub](https://img.shields.io/pub/v/verifner_flutter?include_prereleases)](https://pub.dev/packages/verifner_flutter)
-[![CI](https://github.com/VerifNer/sdk-flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/VerifNer/sdk-flutter/actions/workflows/ci.yml)
+[![CI](https://github.com/VerifNer/flutter-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/VerifNer/flutter-sdk/actions/workflows/ci.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
 
 [English](./README.md) · **Français**

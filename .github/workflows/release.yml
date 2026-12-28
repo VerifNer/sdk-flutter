@@ -94,7 +94,7 @@ jobs:
             --title "$TAG" --notes-file /tmp/notes.md
 
   # pub.dev automated publishing (pub.dev -> the package -> Admin ->
-  # Automated publishing: GitHub Actions, repository VerifNer/sdk-flutter,
+  # Automated publishing: GitHub Actions, repository VerifNer/flutter-sdk,
   # tag pattern v{{version}}, environment pub.dev): no stored token, pub.dev
   # checks this workflow's OpenID Connect identity. A package's first version
   # is published by hand; the repository variable PUB_DEV_PUBLISHING=true
