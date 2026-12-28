@@ -2,8 +2,9 @@ import Flutter
 import Foundation
 
 /// The package's native side: the photo work of `VerifNerImage`, off the
-/// main thread, and the NFC chip reader (`VerifNerNfc`), a stub unless the app
-/// turned it on.
+/// main thread, the NFC chip reader (`VerifNerNfc`), a stub unless the app
+/// turned it on, and the settings and links the screens open
+/// (`VerifNerSystem`).
 public class VerifNerPlugin: NSObject, FlutterPlugin {
   private static let nfc = VerifNerNfc()
 
@@ -22,6 +23,9 @@ public class VerifNerPlugin: NSObject, FlutterPlugin {
     FlutterEventChannel(
       name: "com.verifner.flutter/nfc/progress", binaryMessenger: registrar.messenger()
     ).setStreamHandler(nfc)
+
+    FlutterMethodChannel(name: "com.verifner.flutter/system", binaryMessenger: registrar.messenger())
+      .setMethodCallHandler { call, result in VerifNerSystem.handle(call, result: result) }
   }
 
   private func number(_ args: [String: Any], _ key: String) throws -> Double {
