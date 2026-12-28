@@ -7,7 +7,7 @@ any release may break).
 
 ## [Unreleased]
 
-## [0.1.0-alpha.1]
+## [0.1.0-alpha.1] - 2026-12-28
 
 A rewrite on the principles of the React Native SDK: the app holds a session
 id and a one-time client token, never a secret key.
