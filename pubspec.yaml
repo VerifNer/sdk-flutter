@@ -30,7 +30,7 @@ dependencies:
 
 dev_dependencies:
   # Only to build camera frames in tests; the camera plugin brings it anyway.
-  camera_platform_interface: ^2.12.0
+  camera_platform_interface: '>=2.7.0 <3.0.0'
   flutter_lints: '>=5.0.0 <7.0.0'
   flutter_test:
     sdk: flutter

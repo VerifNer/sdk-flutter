@@ -21,7 +21,6 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
-  uses-material-design: true
   assets:
     # Synthetic photos for the native crop's test (tool/make_crop_fixtures.py).
     - integration_test/fixtures/
