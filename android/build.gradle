@@ -9,6 +9,7 @@ buildscript {
     }
 
     dependencies {
+        // The app's own versions win; these only build the plugin alone.
         classpath("com.android.tools.build:gradle:8.7.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
     }
@@ -22,7 +23,11 @@ allprojects {
 }
 
 apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
+// AGP 9 (Flutter's template from 3.44) compiles Kotlin itself; before it,
+// the Kotlin plugin does. Supporting both keeps Flutter 3.27 apps working.
+if (com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize(".")[0].toInteger() < 9) {
+    apply plugin: "kotlin-android"
+}
 
 android {
     namespace = "com.verifner.verifner_flutter"
@@ -32,10 +37,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     sourceSets {
@@ -48,10 +49,6 @@ android {
         minSdk = 24
     }
 
-    dependencies {
-        testImplementation("org.jetbrains.kotlin:kotlin-test")
-    }
-
     testOptions {
         unitTests.all {
             useJUnitPlatform()
@@ -59,4 +56,14 @@ android {
         // The orientation maths reads only ExifInterface's constants.
         unitTests.returnDefaultValues = true
     }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    testImplementation("org.jetbrains.kotlin:kotlin-test")
 }
