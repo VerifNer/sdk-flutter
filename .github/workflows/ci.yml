@@ -23,6 +23,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
       - name: Formatting
         run: dart format --output=none --set-exit-if-changed .
       - name: Analysis
@@ -46,3 +48,55 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
+
+  # The native side compiled into a new app made from each end's own
+  # template (Flutter 3.27 apps use AGP 8, the newest AGP 9), and its JVM
+  # tests. The on-device tests (example/integration_test) need an emulator:
+  # run them before a release.
+  android:
+    name: android (${{ matrix.flutter }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter: ['3.27.x', 'stable']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The runner's default Java is newer than some Gradle versions accept.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
+          channel: stable
+          cache: true
+      - name: A new app that uses the plugin
+        working-directory: ${{ runner.temp }}
+        run: |
+          flutter create --template=app --platforms=android --org com.example app
+          cd app
+          dart pub add "verifner_flutter:{\"path\":\"$GITHUB_WORKSPACE\"}"
+          # The plugin needs Android 7 (API 24), above older templates' floor.
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle*
+      - name: Build
+        working-directory: ${{ runner.temp }}/app
+        run: flutter build apk --debug
+      - name: JVM tests
+        working-directory: ${{ runner.temp }}/app/android
+        run: ./gradlew :verifner_flutter:testDebugUnitTest
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+      - name: Build the example
+        working-directory: example
+        run: flutter build ios --simulator --debug --no-codesign

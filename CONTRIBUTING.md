@@ -25,8 +25,14 @@ This is a single Flutter package:
   `src/api/` holds the client-token calls, `src/core/` the pure logic
   (retries, the liveness challenge, quality checks, guides, the order of the
   screens, errors, colours, countries, the face finder), `src/l10n/` the
-  copy, `src/nfc/` the chip types.
-- Tests in `test/`, one file per module.
+  copy, `src/camera/` the camera frames and the uploads made from them,
+  `src/native/` the channel to the native side, `src/nfc/` the chip types.
+- The native side in `android/` (Kotlin) and `ios/` (Swift): only the photo
+  crop and encoder, the same code as the React Native SDK's.
+- Tests in `test/`, one file per module. The native side's own tests run on a
+  device, emulator or simulator, from the example app:
+  `cd example && flutter test integration_test`. Their photos are synthetic
+  (`tool/make_crop_fixtures.py`).
 - Generated, never edited by hand: `lib/src/l10n/copy.dart`,
   `lib/src/core/country_data.dart` and `assets/facefinder` (pico's face
   cascade, MIT, with its licence in `assets/facefinder.LICENSE`). They come
@@ -46,6 +52,7 @@ flutter pub get
 dart format .            # formatting
 flutter analyze          # lints and types
 flutter test             # unit tests
+cd example && flutter test integration_test   # native side, on a device
 ```
 
 Remember to add tests for your change if possible. Changes that touch the
