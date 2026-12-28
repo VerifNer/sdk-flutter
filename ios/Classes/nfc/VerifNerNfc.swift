@@ -11,7 +11,7 @@ import NFCPassportReader
 /// The app needs the "Near Field Communication Tag Reading" capability, and in
 /// Info.plist `NFCReaderUsageDescription` plus
 /// `com.apple.developer.nfc.readersession.iso7816.select-identifiers` =
-/// [`A0000002471001`] (the eMRTD application). See docs/nfc.md.
+/// [`A0000002471001`] (the eMRTD application). See doc/nfc.md.
 final class VerifNerNfc: NSObject, FlutterStreamHandler {
   private var reading = false
   private var sink: FlutterEventSink?

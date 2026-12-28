@@ -3,7 +3,7 @@
 # at the top of its ios/Podfile, then runs pod install:
 #   $VerifNerNfcEnabled = true
 # (or VERIFNER_NFC=1 in the environment). Off, only a stub is compiled: no
-# NFCPassportReader, and iOS 13 stays the minimum. See docs/nfc.md.
+# NFCPassportReader, and iOS 13 stays the minimum. See doc/nfc.md.
 nfc_enabled = (defined?($VerifNerNfcEnabled) && $VerifNerNfcEnabled) || ENV["VERIFNER_NFC"] == "1"
 
 Pod::Spec.new do |s|

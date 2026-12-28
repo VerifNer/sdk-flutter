@@ -1,4 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The API and the example's server. Flutter's template only grants it to
+         debug builds; a release build without it cannot verify anyone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The camera plugin also asks for these, for video; the flow takes
+         photos only and writes to the app's private cache. (READ is implied
+         by WRITE when the manifests merge.) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <application
         android:label="verifner_flutter_example"
         android:name="${applicationName}"

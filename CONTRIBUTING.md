@@ -26,9 +26,16 @@ This is a single Flutter package:
   (retries, the liveness challenge, quality checks, guides, the order of the
   screens, errors, colours, countries, the face finder), `src/l10n/` the
   copy, `src/camera/` the camera frames and the uploads made from them,
-  `src/native/` the channel to the native side, `src/nfc/` the chip types.
-- The native side in `android/` (Kotlin) and `ios/` (Swift): only the photo
-  crop and encoder, the same code as the React Native SDK's.
+  `src/native/` the channels to the native side, `src/nfc/` the chip reader,
+  and `src/ui/` the screens (plain `widgets.dart`, never Material or
+  Cupertino) with `VerifNerFlow` in `verifner_flow.dart`.
+- The native side in `android/` (Kotlin) and `ios/` (Swift): the photo crop
+  and encoder and the NFC chip reader, the same code as the React Native
+  SDK's, and the system links (the app's settings, the NFC settings, an https
+  link).
+- The documentation in `doc/`, in English and French (`*.fr.md`): change
+  both together. `doc/security/masvs.md` is written from the code; a change
+  to storage, logging, network or permissions updates it.
 - Tests in `test/`, one file per module. The native side's own tests run on a
   device, emulator or simulator, from the example app:
   `cd example && flutter test integration_test`. Their photos are synthetic
@@ -80,3 +87,25 @@ is not obvious.
   the change is visible to integrators.
 - Follow the pull request template.
 - For a change to the public API or a new dependency, open an issue first.
+
+## Releasing
+
+Maintainers only. A version is a tag; CI does the rest.
+
+1. In a pull request, set the version in `pubspec.yaml` and
+   `lib/src/version.dart`, and turn `## [Unreleased]` in `CHANGELOG.md` into
+   `## [x.y.z] - YYYY-MM-DD` (with its link at the bottom). Before a release,
+   run the native tests and the example's flow on a physical Android phone
+   and an iPhone.
+2. Once it is merged, tag the merge commit and push the tag:
+   `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. `.github/workflows/release.yml` runs the checks again, creates the GitHub
+   Release from the changelog (a prerelease for `-alpha.N` and the like),
+   and publishes to pub.dev through GitHub's OpenID Connect: no token is
+   stored anywhere.
+
+The first version of the package was published by hand
+(`flutter pub publish`), since pub.dev turns on automated publishing only
+for a package that exists. The repository variable `PUB_DEV_PUBLISHING`
+turns the publishing job on, and the `pub.dev` environment can require a
+maintainer's approval for each release.

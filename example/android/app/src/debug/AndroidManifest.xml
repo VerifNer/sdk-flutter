@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The demo server runs on plain http://localhost (adb reverse) or the
+         local network. Debug builds only: a release build talks https. -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>

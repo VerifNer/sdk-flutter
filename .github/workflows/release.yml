@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
+
+jobs:
+  # The same gates as CI, on the exact commit being released.
+  checks:
+    name: Format, analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
+      - run: dart pub get
+        working-directory: example/server
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --fatal-infos
+      - run: flutter test
+
+  github-release:
+    name: Create the GitHub Release from the changelog
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A pushed tag IS the release: this job keeps the GitHub Releases page
+      # from drifting from the tags. It fails when the tag does not match
+      # pubspec.yaml and lib/src/version.dart, or CHANGELOG.md has no section
+      # for the version - the release steps in CONTRIBUTING.md require all
+      # three, and a red run on the tag is the tripwire that they were
+      # skipped.
+      - name: Verify the tag, create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          PUB_VERSION=$(sed -n 's/^version: *//p' pubspec.yaml | tr -d '"'"'"' ')
+          if [ "$PUB_VERSION" != "$VERSION" ]; then
+            echo "pubspec.yaml has version $PUB_VERSION but the tag says $VERSION" >&2
+            exit 1
+          fi
+          if ! grep -qF "'$VERSION'" lib/src/version.dart; then
+            echo "lib/src/version.dart does not say $VERSION" >&2
+            exit 1
+          fi
+          # The version's section of CHANGELOG.md: "## [x.y.z]" (with or
+          # without a date), up to the next "## " heading.
+          awk -v ver="$VERSION" '
+            /^## / { f = (index($0, "## [" ver "]") == 1); next }
+            /^\[[^]]+\]: / { next }
+            f' CHANGELOG.md > /tmp/notes.md
+          if ! grep -q '[^[:space:]]' /tmp/notes.md; then
+            echo "Missing a CHANGELOG.md section for $VERSION." >&2
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists - nothing to do."
+            exit 0
+          fi
+          # Prereleases (any -suffix before +build) never take the Latest
+          # badge. A stable version takes it only when it is the highest
+          # stable v* tag, so a rerun of an older tag never steals it.
+          git fetch --quiet origin '+refs/tags/*:refs/tags/*'
+          case "${VERSION%%+*}" in
+            *-*)
+              FLAGS="--prerelease --latest=false"
+              ;;
+            *)
+              CORE="${VERSION%%+*}"
+              HIGHEST=$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(\+[0-9A-Za-z.-]+)?$' | sed 's/^v//; s/+.*//' | sort -uV | tail -1)
+              LATEST=false
+              if [ "$CORE" = "$HIGHEST" ]; then LATEST=true; fi
+              FLAGS="--latest=$LATEST"
+              ;;
+          esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag $FLAGS \
+            --title "$TAG" --notes-file /tmp/notes.md
+
+  # pub.dev automated publishing (pub.dev -> the package -> Admin ->
+  # Automated publishing: GitHub Actions, repository VerifNer/sdk-flutter,
+  # tag pattern v{{version}}, environment pub.dev): no stored token, pub.dev
+  # checks this workflow's OpenID Connect identity. A package's first version
+  # is published by hand; the repository variable PUB_DEV_PUBLISHING=true
+  # turns this job on afterwards. The Dart team's reusable workflow
+  # validates, builds the archive with the network off, and publishes it.
+  publish:
+    name: Publish to pub.dev
+    if: vars.PUB_DEV_PUBLISHING == 'true'
+    needs: [checks, github-release]
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+    with:
+      environment: pub.dev
+      use-flutter: true

@@ -1,0 +1,27 @@
+# What pub leaves out of the package on pub.dev. Pub reads this file
+# instead of .gitignore at the top level, so the git rules are repeated.
+
+# The .gitignore rules
+.DS_Store
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+*.log
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+doc/api/
+/pubspec.lock
+.env
+.env.*
+*.keystore
+*.jks
+
+# For the people working on the SDK, not those using it
+/AGENTS.md
+/tool/
+/example/integration_test/fixtures/

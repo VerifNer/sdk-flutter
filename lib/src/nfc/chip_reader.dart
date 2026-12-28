@@ -5,7 +5,7 @@
 // React Native SDK's src/nfc/reader.ts.
 //
 // The native reader is only compiled when the app turns it on (see
-// docs/nfc.md); without it every call answers "unavailable".
+// doc/nfc.md); without it every call answers "unavailable".
 import 'dart:async';
 import 'dart:convert';
 

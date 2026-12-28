@@ -1,0 +1,15 @@
+name: verifner_example_server
+description: >-
+  The example app's server: opens VerifNer sessions with the secret key,
+  receives the signed webhook and keeps the account.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  # HMAC-SHA256 for the webhook signature.
+  crypto: ^3.0.6
+
+dev_dependencies:
+  test: ^1.25.0
