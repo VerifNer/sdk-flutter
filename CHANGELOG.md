@@ -45,6 +45,21 @@ id and a one-time client token, never a secret key.
   `$VerifNerNfcEnabled = true` (iOS Podfile); without it the app carries no
   reader, no extra dependency, no NFC permission, and keeps its iOS minimum.
   See [docs/nfc.md](docs/nfc.md).
+- `VerifNerFlow`, the guided flow as one widget, the counterpart of the
+  React Native SDK's `<VerifNerFlow>`: welcome and consent, the issuing
+  country and the document, how to prepare it, the camera with its guide and
+  live hints, a check of each photo (`precheck`), the back of a card, the
+  chip (`nfc`, off by default), the selfie with its head-turn challenge
+  (`liveness`), then sending and the result (`showVerdict`, off by default).
+  The console's branding, the app's colours and fonts (`appearance`), light
+  and dark, French and English, the back gesture, and `onComplete`,
+  `onError`, `onStep` and `onExit`. Plain widgets: no Material dependency.
+  The gallery is the app's choice (`pickImage`); the package adds no picker.
+- The camera opens at 1080p (`ResolutionPreset.veryHigh`), which both the
+  live checks and the photo use, and is released while the app is in the
+  background.
+- A little native code to open the app's settings (after the camera was
+  refused), the NFC settings, and an https link (the privacy policy).
 
 [Unreleased]: https://github.com/VerifNer/sdk-flutter/compare/v0.1.0-alpha.1...HEAD
 [0.1.0-alpha.1]: https://github.com/VerifNer/sdk-flutter/releases/tag/v0.1.0-alpha.1

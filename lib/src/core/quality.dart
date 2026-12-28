@@ -148,8 +148,12 @@ class Stability {
   int _streak = 0;
 
   /// Adds a frame; true once the streak is long enough.
-  bool push(FrameQuality q) {
-    _streak = q.problem == null ? _streak + 1 : 0;
+  bool push(FrameQuality q) => pushClean(clean: q.problem == null);
+
+  /// Adds a frame judged by more than its quality (the selfie's face checks
+  /// too); true once the streak is long enough.
+  bool pushClean({required bool clean}) {
+    _streak = clean ? _streak + 1 : 0;
     return _streak >= need;
   }
 

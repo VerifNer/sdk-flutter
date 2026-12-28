@@ -1,6 +1,6 @@
 // Kept in step with the React Native SDK's src/__tests__/liveness.test.ts.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:verifner_flutter/verifner_flutter.dart';
+import 'package:verifner_flutter/src/core/liveness.dart';
 
 Duration ms(num n) => Duration(microseconds: (n * 1000).round());
 

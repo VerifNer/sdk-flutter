@@ -50,7 +50,12 @@ internet to read.
   `test/`; `lib/verifner_flutter.dart` is the public API, and anything not
   exported there is private. Native code (`android/`, `ios/`) is limited to
   the photo crop and encoder, which write only to the app's private cache or
-  memory, and the NFC chip reader, which must stay off by default. Never add other native code or
-  a new dependency without a discussion first.
+  memory; the NFC chip reader, which must stay off by default; and the
+  system links (`VerifNerSystem`: the app's settings, the NFC settings, and
+  an https link), which open nothing else. Never add other native code or a
+  new dependency without a discussion first.
+- The screens use `package:flutter/widgets.dart` only, never Material or
+  Cupertino, and draw their icons with the package's own SVG painter
+  (`lib/src/ui/svg.dart`).
 - Run `dart format --set-exit-if-changed .`, `flutter analyze` and
   `flutter test` before opening a pull request.
