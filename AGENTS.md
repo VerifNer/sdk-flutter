@@ -49,8 +49,8 @@ internet to read.
 - Pure logic lives in `lib/src/core/` and `lib/src/api/` with tests in
   `test/`; `lib/verifner_flutter.dart` is the public API, and anything not
   exported there is private. Native code (`android/`, `ios/`) is limited to
-  the photo crop, which writes only to the app's private cache, and the NFC
-  chip reader, which must stay off by default. Never add other native code or
+  the photo crop and encoder, which write only to the app's private cache or
+  memory, and the NFC chip reader, which must stay off by default. Never add other native code or
   a new dependency without a discussion first.
 - Run `dart format --set-exit-if-changed .`, `flutter analyze` and
   `flutter test` before opening a pull request.

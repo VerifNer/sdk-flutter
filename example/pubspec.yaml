@@ -1,0 +1,27 @@
+name: verifner_flutter_example
+description: The VerifNer Flutter SDK, run in an app.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  verifner_flutter:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: '>=5.0.0 <7.0.0'
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Synthetic photos for the native crop's test (tool/make_crop_fixtures.py).
+    - integration_test/fixtures/

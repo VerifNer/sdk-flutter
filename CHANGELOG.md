@@ -30,6 +30,14 @@ id and a one-time client token, never a secret key.
   their search; and the face checks on the selfie (pico's face finder, which
   ships in the package: no download). The copy, in French and English, is the
   React Native SDK's.
+- The native side, for Android and iOS: a camera shot is cut to its guide as
+  displayed (EXIF orientation applied), scaled to 1600 px and re-encoded down
+  to about 300 KB, decoding only what the output needs. Files go to the
+  app's private cache, are deleted once sent, and what an earlier run left
+  is cleared at start. The live checks read the camera's frames as they
+  stream, upright whatever the sensor's orientation; liveness frames are
+  encoded in memory and never written to disk. Uses the official `camera`
+  plugin (from 0.11.1, so Flutter 3.27 still works).
 
 [Unreleased]: https://github.com/VerifNer/sdk-flutter/compare/v0.1.0-alpha.1...HEAD
 [0.1.0-alpha.1]: https://github.com/VerifNer/sdk-flutter/releases/tag/v0.1.0-alpha.1

@@ -19,6 +19,9 @@ environment:
   flutter: '>=3.27.0'
 
 dependencies:
+  # Each app gets the newest version its Flutter supports (0.12.0+2 from
+  # Flutter 3.38 fixes a crash after dispose).
+  camera: '>=0.11.1 <0.13.0'
   flutter:
     sdk: flutter
   http: ^1.5.0
@@ -26,11 +29,20 @@ dependencies:
   meta: ^1.15.0
 
 dev_dependencies:
+  # Only to build camera frames in tests; the camera plugin brings it anyway.
+  camera_platform_interface: ^2.12.0
   flutter_lints: '>=5.0.0 <7.0.0'
   flutter_test:
     sdk: flutter
 
 flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.verifner.verifner_flutter
+        pluginClass: VerifNerPlugin
+      ios:
+        pluginClass: VerifNerPlugin
   assets:
     # pico's face cascade (MIT, licence beside it), for the selfie checks.
     - assets/facefinder
