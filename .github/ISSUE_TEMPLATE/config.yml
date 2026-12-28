@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation 📖
+    url: https://docs.verifner.com
+    about: Integration guides, the API reference and the error codes.
+  - name: Questions and feature requests 💬
+    url: mailto:contact@verifner.com
+    about: If this library works as promised but you need help, or you would like something new, write to us.

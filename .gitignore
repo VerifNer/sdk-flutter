@@ -1,0 +1,23 @@
+.DS_Store
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+*.log
+
+# Dart and Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+doc/api/
+# A library does not commit its lock file.
+/pubspec.lock
+
+# Never: keys, tokens and real documents.
+.env
+.env.*
+*.keystore
+*.jks

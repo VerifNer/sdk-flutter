@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # The actions are pinned by commit; this keeps the pins current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+
+  # The package's dependency ranges are set by hand; this only raises them
+  # when a new major leaves them behind.
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 5
