@@ -29,3 +29,8 @@ dev_dependencies:
   flutter_lints: '>=5.0.0 <7.0.0'
   flutter_test:
     sdk: flutter
+
+flutter:
+  assets:
+    # pico's face cascade (MIT, licence beside it), for the selfie checks.
+    - assets/facefinder

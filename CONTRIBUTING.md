@@ -23,8 +23,16 @@ This is a single Flutter package:
 
 - The library in `lib/`: `verifner_flutter.dart` is the public API;
   `src/api/` holds the client-token calls, `src/core/` the pure logic
-  (retries, the liveness challenge), `src/nfc/` the chip types.
+  (retries, the liveness challenge, quality checks, guides, the order of the
+  screens, errors, colours, countries, the face finder), `src/l10n/` the
+  copy, `src/nfc/` the chip types.
 - Tests in `test/`, one file per module.
+- Generated, never edited by hand: `lib/src/l10n/copy.dart`,
+  `lib/src/core/country_data.dart` and `assets/facefinder` (pico's face
+  cascade, MIT, with its licence in `assets/facefinder.LICENSE`). They come
+  from the React Native SDK: run
+  `node tool/sync_from_react_native.mjs <path to react-native-sdk>`, then
+  `dart format lib`.
 
 Only what `lib/verifner_flutter.dart` exports is public; everything else may
 change in any release. Adding an export is a promise to keep it: discuss it

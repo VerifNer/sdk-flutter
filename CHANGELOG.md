@@ -22,6 +22,14 @@ id and a one-time client token, never a secret key.
   only.
 - The liveness challenge's pacing (`pickChallenge`, `Burst`, `asSeen`), the
   chip access key (`MrzKey.fromMrz`) and `ChipData`.
+- The logic behind the screens, ported from the React Native SDK with its
+  tests: the photo quality checks (sharpness, glare, light, steadiness), read
+  straight from the camera's luma plane; the guide frames and crop geometry;
+  the order of the screens; what each error tells the person; the colours,
+  with the console's branding and the app's own; the issuing countries and
+  their search; and the face checks on the selfie (pico's face finder, which
+  ships in the package: no download). The copy, in French and English, is the
+  React Native SDK's.
 
 [Unreleased]: https://github.com/VerifNer/sdk-flutter/compare/v0.1.0-alpha.1...HEAD
 [0.1.0-alpha.1]: https://github.com/VerifNer/sdk-flutter/releases/tag/v0.1.0-alpha.1
