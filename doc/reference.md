@@ -36,7 +36,7 @@
 | `onComplete` | `ValueChanged<VerificationResult?>?` | | `id`, `verdict`, `score`, `documentType`, `latency`, `createdAt`; or null when the photos went through but the answer was lost |
 | `onError` | `ValueChanged<VerifNerFlowError>?` | | An error shown to the person: `code` and the `message` they read |
 | `onStep` | `ValueChanged<FlowStep>?` | | `intro`, `document`, `prepare`, `front`, `back`, `chip`, `selfie`, `review`, `uploading`, `result`, `error` |
-| `onExit` | `VoidCallback?` | | Adds a close button on the last screen and on errors, and handles back on the first screen |
+| `onExit` | `VoidCallback?` | | Adds a close button on the first screen (top left, where later screens have back), on the last screen and on errors, and handles back on the first screen |
 
 The flow reads the session once. For another session, build a new flow, e.g.
 with `key: ValueKey(sessionId)`. It fills the space it is given and keeps
