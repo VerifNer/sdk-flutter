@@ -139,7 +139,7 @@ class _FlagState extends State<Flag> {
       child: ExcludeSemantics(
         child: Txt(countryOf(widget.code)?.alpha2 ?? widget.code,
             size: s * 0.38,
-            weight: FontWeight.w700,
+            weight: FontWeight.w500,
             letterSpacing: 0.3,
             color: p.mid,
             maxLines: 1),
@@ -268,7 +268,7 @@ class _CountryPickerState extends State<CountryPicker> {
               padding: const EdgeInsets.only(bottom: 6),
               child: Txt(f.t(e).toUpperCase(),
                   size: 13,
-                  weight: FontWeight.w700,
+                  weight: FontWeight.w500,
                   letterSpacing: 0.9,
                   color: p.soft),
             ),
@@ -301,7 +301,7 @@ class _CountryPickerState extends State<CountryPicker> {
                 Expanded(
                   child: Txt(name,
                       size: 16.5,
-                      weight: on ? FontWeight.w700 : FontWeight.w400,
+                      weight: on ? FontWeight.w500 : FontWeight.w400,
                       maxLines: 1),
                 ),
                 if (on) Ico(VnIcons.check, width: 20, color: p.acc),

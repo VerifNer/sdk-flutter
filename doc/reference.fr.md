@@ -71,11 +71,15 @@ VerifNerFlow(
 )
 ```
 
-Flutter choisit chaque graisse parmi les fichiers de la famille : déclarez
-celles que vous avez (400, 500 ou 600, 700) sous une seule famille dans
-`pubspec.yaml`. Le logo, les textes et la forme des boutons viennent de la
-personnalisation de la console (offre Entreprise), envoyée avec la session ;
-vos couleurs s'appliquent par-dessus sa couleur.
+Sans `fontFamily`, le parcours est en Figtree, livrée avec le paquet
+(SIL Open Font License 1.1). Il dessine deux graisses : 500 pour les titres
+et les boutons, 400 pour tout le reste. Flutter choisit chaque graisse
+parmi les fichiers de la famille : déclarez 400 et 500 sous une seule
+famille dans `pubspec.yaml`. Le logo, les textes et la forme des boutons
+viennent de la personnalisation de la console (offre Entreprise), envoyée
+avec la session ; vos couleurs s'appliquent par-dessus sa couleur. Sans logo
+ni nom public de personnalisation, l'écran d'accueil montre une
+illustration en haut.
 
 ### Galerie
 

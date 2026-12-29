@@ -66,7 +66,7 @@ class Welcome extends StatelessWidget {
                 color: p.warnTint, borderRadius: BorderRadius.circular(999)),
             child: Txt(f.t(Copy.testMode).toUpperCase(),
                 size: 12,
-                weight: FontWeight.w700,
+                weight: FontWeight.w500,
                 letterSpacing: 0.7,
                 color: p.warn),
           ),
@@ -87,7 +87,7 @@ class Welcome extends StatelessWidget {
               spacing: 6,
               children: [
                 Ico(VnIcons.globe, width: 17),
-                Txt(fr ? 'FR' : 'EN', size: 14, weight: FontWeight.w600),
+                Txt(fr ? 'FR' : 'EN', size: 14, weight: FontWeight.w400),
               ],
             ),
           ),
@@ -130,7 +130,7 @@ class Welcome extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: 2,
                     children: [
-                      Txt(f.t(title), size: 18, weight: FontWeight.w700),
+                      Txt(f.t(title), size: 18, weight: FontWeight.w500),
                       Txt(f.t(sub), size: 15.5, color: p.mid),
                     ],
                   ),
@@ -170,7 +170,7 @@ class Welcome extends StatelessWidget {
             children: [
               Ico(VnIcons.clock, width: 17, color: p.mid),
               Txt(f.t(Copy.duration),
-                  size: 15, weight: FontWeight.w600, color: p.mid),
+                  size: 15, weight: FontWeight.w400, color: p.mid),
             ],
           ),
         ),
@@ -238,7 +238,7 @@ class Consent extends StatelessWidget {
             child: Txt(f.t(branded ? Copy.privacyPolicy : Copy.learnMore),
                 size: 14,
                 height: 20,
-                weight: FontWeight.w500,
+                weight: FontWeight.w400,
                 color: p.acc,
                 underline: true,
                 align: TextAlign.center),
@@ -341,7 +341,7 @@ class ChooseDocument extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 1,
                   children: [
-                    Txt(f.t(title), size: 17, weight: FontWeight.w700),
+                    Txt(f.t(title), size: 17, weight: FontWeight.w500),
                     Txt(f.t(sub), size: 14.5, color: p.mid),
                   ],
                 ),
@@ -377,10 +377,10 @@ class ChooseDocument extends StatelessWidget {
         children: [
           Flag(code: country, base: flags, size: 28),
           Expanded(
-              child: Txt(name, size: 17, weight: FontWeight.w700, maxLines: 1)),
+              child: Txt(name, size: 17, weight: FontWeight.w500, maxLines: 1)),
           if (onCountry != null)
             Txt(f.t(Copy.countryChange),
-                size: 15, weight: FontWeight.w600, color: p.acc),
+                size: 15, weight: FontWeight.w400, color: p.acc),
         ],
       ),
     );
@@ -491,7 +491,7 @@ class Prepare extends StatelessWidget {
                 icon,
                 Flexible(
                   child: Txt(label,
-                      size: 15.5, weight: FontWeight.w600, maxLines: 1),
+                      size: 15.5, weight: FontWeight.w400, maxLines: 1),
                 ),
               ],
             ),
@@ -598,7 +598,7 @@ class UploadTile extends StatelessWidget {
                     spacing: 1,
                     children: [
                       Txt(f.t(Copy.uploadTile),
-                          size: 17, weight: FontWeight.w700),
+                          size: 17, weight: FontWeight.w500),
                       Txt(f.t(Copy.uploadSub), size: 14.5, color: p.mid),
                     ],
                   ),
@@ -828,7 +828,7 @@ class _Note extends StatelessWidget {
               child: Txt(text,
                   size: 15.5,
                   height: 21,
-                  weight: FontWeight.w600,
+                  weight: FontWeight.w400,
                   color: textColor),
             ),
           ],
@@ -882,7 +882,7 @@ class Sending extends StatelessWidget {
             Flexible(
               child: Txt(f.t(label),
                   size: 16,
-                  weight: FontWeight.w600,
+                  weight: FontWeight.w400,
                   color: state == 'todo' ? p.soft : p.text),
             ),
           ],

@@ -12,9 +12,20 @@ any release may break).
 - A close button on the first screen, top left where later screens have
   back, when the app gives `onExit`: until now only Android's back left the
   welcome screen, and on iOS nothing did.
+- Figtree, bundled with the package (SIL Open Font License 1.1, licence in
+  `assets/fonts/OFL.txt`), is the flow's font when the app gives no
+  `appearance.fontFamily`; until now it was the system's. The app's font
+  still wins.
+- Without branding, the welcome screen shows an illustration (a card and a
+  face in the capture frame) where the VerifNer mark was. A branding logo,
+  or the initial of the branding's public name, keeps its place; the mark
+  stays in « Sécurisé par VerifNer ».
 
 ### Changed
 
+- Lighter text, in the app's font too: titles and buttons are drawn at 500
+  (were 700), everything else at 400 (was up to 600). An app font needs only
+  its 400 and 500 files.
 - The repository is now `VerifNer/flutter-sdk` (it was `VerifNer/sdk-flutter`;
   GitHub redirects the old address).
 - The Android chip reader moves to JMRTD 0.8.11, SCUBA 0.1.2 and Bouncy

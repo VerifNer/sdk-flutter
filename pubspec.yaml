@@ -46,3 +46,11 @@ flutter:
   assets:
     # pico's face cascade (MIT, licence beside it), for the selfie checks.
     - assets/facefinder
+  # The flow's font when the app gives none (OFL 1.1, licence beside it).
+  # Only these two weights are drawn.
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Regular.ttf
+        - asset: assets/fonts/Figtree-Medium.ttf
+          weight: 500

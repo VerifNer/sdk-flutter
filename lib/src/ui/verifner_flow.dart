@@ -845,7 +845,7 @@ class _VerifNerFlowState extends State<VerifNerFlow> {
         child: DefaultTextStyle(
           style: TextStyle(
             inherit: false,
-            fontFamily: fonts?.fontFamily,
+            fontFamily: fonts?.fontFamily ?? defaultFontFamily,
             fontSize: 16,
             color: pal.text,
             decoration: TextDecoration.none,
