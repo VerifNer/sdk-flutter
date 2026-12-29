@@ -103,7 +103,7 @@ jobs:
           python3 - <<'PY'
           p = "app/build.gradle.kts"
           s = open(p).read()
-          rule = '    packaging {\n        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"\n    }\n'
+          rule = '    packaging {\n        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"\n        resources.pickFirsts += "META-INF/LICENSE.md"\n    }\n'
           open(p, "w").write(s.replace("android {\n", "android {\n" + rule, 1))
           PY
       - name: Build
