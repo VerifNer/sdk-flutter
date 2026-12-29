@@ -139,7 +139,6 @@ What VerifNer keeps, and for how long:
 - **Photos are 1080p**, not the sensor's full resolution: the camera plugin
   uses one resolution for the preview, the live checks and the photo. That
   is enough for the API's checks.
-- **No Satoshi by default**: the app's font, or `appearance.fontFamily`.
 - **No console preview mode.**
 
 ## Contributing
@@ -159,4 +158,7 @@ flutter test
 
 ## Licence
 
-MIT.
+MIT. The package bundles the [Figtree](https://github.com/erikdkennedy/figtree)
+font (`assets/fonts`, SIL Open Font License 1.1, licence in
+`assets/fonts/OFL.txt`) and pico's face cascade (`assets/facefinder`, MIT,
+licence in `assets/facefinder.LICENSE`).

@@ -143,8 +143,6 @@ Ce que VerifNer conserve, et combien de temps :
 - **Les photos sont en 1080p**, pas à la pleine résolution du capteur : le
   plugin caméra utilise une seule résolution pour l'aperçu, les contrôles en
   direct et la photo. C'est assez pour les contrôles de l'API.
-- **Pas de Satoshi par défaut** : la police de l'application, ou
-  `appearance.fontFamily`.
 - **Pas de mode aperçu de la console.**
 
 ## Contribuer
@@ -165,4 +163,8 @@ flutter test
 
 ## Licence
 
-MIT.
+MIT. Le paquet embarque la police
+[Figtree](https://github.com/erikdkennedy/figtree) (`assets/fonts`, SIL Open
+Font License 1.1, licence dans `assets/fonts/OFL.txt`) et la cascade de
+détection de visage de pico (`assets/facefinder`, MIT, licence dans
+`assets/facefinder.LICENSE`).

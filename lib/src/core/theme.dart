@@ -275,7 +275,9 @@ final class Appearance {
   /// Used in the dark theme.
   final AppearanceColors? darkColors;
 
-  /// A font family declared in the app's pubspec, with its weights.
+  /// A font family declared in the app's pubspec, in 400 and 500 (the only
+  /// weights the flow draws). Figtree, bundled with the package, when not
+  /// set.
   final String? fontFamily;
 
   /// Screen titles; [fontFamily] when not set.

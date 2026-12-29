@@ -69,10 +69,14 @@ VerifNerFlow(
 )
 ```
 
-Flutter picks each weight from the family's files, so declare the weights
-you have (400, 500 or 600, 700) under one family in `pubspec.yaml`. The logo,
-the texts and the button shape are the console's branding (Entreprise plan),
-sent with the session; your colours apply over its colour.
+Without `fontFamily`, the flow is in Figtree, bundled with the package
+(SIL Open Font License 1.1). It draws two weights: 500 for titles and
+buttons, 400 for everything else. Flutter picks each weight from the
+family's files, so declare 400 and 500 under one family in `pubspec.yaml`.
+The logo, the texts and the button shape are the console's branding
+(Entreprise plan), sent with the session; your colours apply over its
+colour. Without a branding logo or public name, the welcome screen shows an
+illustration at the top.
 
 ### Gallery
 

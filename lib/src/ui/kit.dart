@@ -16,23 +16,29 @@ import '../native/system.dart';
 import 'icons.dart';
 import 'svg.dart';
 
+/// The flow's font when the app gives none: Figtree (OFL 1.1), bundled
+/// with the package in its two weights, 400 and 500. A package's font is
+/// named after the package (`TextStyle(fontFamily: 'Figtree', package:
+/// 'verifner_flutter')` says the same).
+const String defaultFontFamily = 'packages/verifner_flutter/Figtree';
+
 /// What every screen reads: the colours, the language, the fonts and the
 /// branding switches.
 class FlowScope extends InheritedWidget {
-  /// What every screen reads.
+  /// What every screen reads. [fontFamily] null is [defaultFontFamily].
   const FlowScope({
     super.key,
     required this.palette,
     required this.lang,
     required this.ops,
     required this.links,
-    this.fontFamily,
+    String? fontFamily,
     this.headingFontFamily,
     this.showSecured = true,
     this.showProgress = true,
     this.branded = false,
     required super.child,
-  });
+  }) : fontFamily = fontFamily ?? defaultFontFamily;
 
   /// The colours.
   final Palette palette;
@@ -46,8 +52,8 @@ class FlowScope extends InheritedWidget {
   /// The settings and links the screens open.
   final SystemLinks links;
 
-  /// The app's font, or the system's.
-  final String? fontFamily;
+  /// The app's font, or [defaultFontFamily].
+  final String fontFamily;
 
   /// The titles' font; [fontFamily] when null.
   final String? headingFontFamily;
@@ -421,7 +427,7 @@ class Button extends StatelessWidget {
               Flexible(
                 child: Txt(label,
                     size: 17.5,
-                    weight: FontWeight.w700,
+                    weight: FontWeight.w500,
                     color: fg,
                     align: TextAlign.center),
               ),
@@ -453,7 +459,7 @@ class Secured extends StatelessWidget {
         children: [
           Txt(f.t(Copy.secured), size: 14, color: p.soft),
           Ico(mark, width: 14, height: 16, color: p.text),
-          const Txt('VerifNer', size: 14, weight: FontWeight.w700),
+          const Txt('VerifNer', size: 14, weight: FontWeight.w500),
         ],
       ),
     );
@@ -526,7 +532,7 @@ class Tips extends StatelessWidget {
                   child: Txt(
                     f.t(line),
                     size: remind ? 16.5 : 17,
-                    weight: remind ? FontWeight.w500 : FontWeight.w600,
+                    weight: FontWeight.w400,
                     color: remind ? p.mid : p.text,
                   ),
                 ),
@@ -575,7 +581,7 @@ class Label extends StatelessWidget {
         padding: const EdgeInsets.only(top: 28, bottom: 10),
         child: Txt(text.toUpperCase(),
             size: 13,
-            weight: FontWeight.w700,
+            weight: FontWeight.w500,
             letterSpacing: 0.9,
             color: FlowScope.of(context).palette.soft),
       );
@@ -743,7 +749,7 @@ class Screen extends StatelessWidget {
                         Txt(title!,
                             size: 27,
                             height: 32,
-                            weight: FontWeight.w700,
+                            weight: FontWeight.w500,
                             letterSpacing: -0.6,
                             color: p.titleColor,
                             align: centred ? TextAlign.center : null,
@@ -754,7 +760,7 @@ class Screen extends StatelessWidget {
                           child: Txt(help!,
                               size: 17,
                               height: 25,
-                              weight: FontWeight.w500,
+                              weight: FontWeight.w400,
                               color: p.mid,
                               align: centred ? TextAlign.center : null),
                         ),
@@ -798,7 +804,7 @@ class Headline extends StatelessWidget {
         Txt(title,
             size: 27,
             height: 32,
-            weight: FontWeight.w700,
+            weight: FontWeight.w500,
             letterSpacing: -0.6,
             color: p.titleColor,
             align: TextAlign.center,
@@ -808,7 +814,7 @@ class Headline extends StatelessWidget {
           child: Txt(help,
               size: 17,
               height: 25,
-              weight: FontWeight.w500,
+              weight: FontWeight.w400,
               color: p.mid,
               align: TextAlign.center),
         ),
@@ -926,10 +932,11 @@ class _ArcPainter extends CustomPainter {
   bool shouldRepaint(_ArcPainter old) => old.color != color;
 }
 
-/// The organisation's logo (Entreprise branding), its initial, or the
-/// VerifNer mark.
+/// The organisation's logo (Entreprise branding), its initial, or without
+/// branding the welcome illustration (the mark stays in « Sécurisé par
+/// VerifNer »).
 class Logo extends StatelessWidget {
-  /// The logo at the top of the welcome screen.
+  /// The top of the welcome screen.
   const Logo({super.key, this.uri, this.name});
 
   /// An https or data URL.
@@ -969,13 +976,14 @@ class Logo extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(color: p.acc, shape: BoxShape.circle),
         child: Txt(initial.characters.first.toUpperCase(),
-            size: 24, weight: FontWeight.w700, color: p.onAcc),
+            size: 24, weight: FontWeight.w500, color: p.onAcc),
       );
     }
+    // Decorative, the size of the other illustrations, without their card.
     return Padding(
       padding: margin,
       child: ExcludeSemantics(
-          child: Ico(mark, width: 56, height: 62, color: p.text)),
+          child: Ico(welcomeIllustration, width: 250, height: 156)),
     );
   }
 

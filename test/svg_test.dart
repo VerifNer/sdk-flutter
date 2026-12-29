@@ -132,6 +132,7 @@ void main() {
       VnIcons.hourglass,
       mark,
       selfieIllustration,
+      welcomeIllustration,
       flipIllustration,
       for (final k in DocumentArt.values) documentIllustration(k),
       for (final ios in [true, false])

@@ -8,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:verifner_flutter/src/l10n/copy.dart';
 import 'package:verifner_flutter/src/native/image_ops.dart';
 import 'package:verifner_flutter/src/native/system.dart';
+import 'package:verifner_flutter/src/ui/icons.dart';
+import 'package:verifner_flutter/src/ui/kit.dart' show Illustration;
 import 'package:verifner_flutter/src/ui/screens.dart' show Consent;
+import 'package:verifner_flutter/src/ui/svg.dart';
 import 'package:verifner_flutter/verifner_flutter.dart';
 
 import 'fake_http.dart';
@@ -124,6 +127,7 @@ void main() {
     bool showVerdict = false,
     bool withGallery = true,
     bool exit = true,
+    Appearance? appearance,
   }) {
     final http = FakeHttp(api);
     final done = <VerificationResult?>[];
@@ -148,6 +152,7 @@ void main() {
       onError: errors.add,
       onStep: steps.add,
       onExit: exit ? () => exits.add(exits.length) : null,
+      appearance: appearance,
       httpClient: http,
       imageOps: _Ops(_dir),
       systemLinks: links,
@@ -236,6 +241,102 @@ void main() {
     await t.pumpWidget(host(f.flow));
     await settle(t);
     expect(f.errors.single.code, 'session_completed');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  TextStyle styleOf(WidgetTester t, Copy c) =>
+      t.widget<Text>(find.text(c.of(Lang.fr))).style!;
+
+  Finder drawing(String xml) =>
+      find.byWidgetPredicate((w) => w is SvgView && w.xml == xml);
+
+  testWidgets(
+      'the flow is in Figtree, titles and buttons medium, the rest regular',
+      (t) async {
+    final f = build([Reply(200, _session())]);
+    phone(t);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    const figtree = 'packages/verifner_flutter/Figtree';
+    final title = styleOf(t, Copy.welcomeTitle);
+    expect(title.fontFamily, figtree);
+    expect(title.fontWeight, FontWeight.w500);
+    expect(styleOf(t, Copy.start).fontWeight, FontWeight.w500,
+        reason: 'a button');
+    expect(styleOf(t, Copy.stepDoc).fontWeight, FontWeight.w500);
+    expect(styleOf(t, Copy.welcomeHelp).fontWeight, FontWeight.w400);
+    expect(styleOf(t, Copy.duration).fontWeight, FontWeight.w400,
+        reason: 'a label');
+    // Figtree is bundled in 400 and 500 only: nothing asks for more.
+    for (final text in t.widgetList<Text>(find.byType(Text))) {
+      expect(text.style?.fontFamily, figtree, reason: text.data);
+      expect(text.style?.fontWeight, anyOf(FontWeight.w400, FontWeight.w500),
+          reason: text.data);
+    }
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets("the app's fonts win, with the same weights", (t) async {
+    final f = build([Reply(200, _session())],
+        appearance: const Appearance(
+            fontFamily: 'Inter', headingFontFamily: 'Space Grotesk'));
+    phone(t);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    final title = styleOf(t, Copy.welcomeTitle);
+    expect(title.fontFamily, 'Space Grotesk');
+    expect(title.fontWeight, FontWeight.w500);
+    final help = styleOf(t, Copy.welcomeHelp);
+    expect(help.fontFamily, 'Inter');
+    expect(help.fontWeight, FontWeight.w400);
+    expect(styleOf(t, Copy.start).fontFamily, 'Inter');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('without branding the welcome shows its illustration, bare',
+      (t) async {
+    final f = build([Reply(200, _session())]);
+    phone(t);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    final art = drawing(welcomeIllustration);
+    expect(art, findsOneWidget);
+    expect(find.ancestor(of: art, matching: find.byType(Illustration)),
+        findsNothing,
+        reason: 'no card behind it');
+    expect(find.ancestor(of: art, matching: find.byType(ExcludeSemantics)),
+        findsWidgets,
+        reason: 'decorative');
+    expect(t.getSize(art), const Size(250, 156));
+    expect(drawing(mark), findsOneWidget,
+        reason: 'the mark stays in « Sécurisé par VerifNer » only');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('branding keeps its logo, or its initial without one', (t) async {
+    var f = build([
+      Reply(200, _session(branding: {'app_name': 'Acme'})),
+    ]);
+    phone(t);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    expect(find.text('A'), findsOneWidget);
+    expect(drawing(welcomeIllustration), findsNothing);
+    await t.pumpWidget(const SizedBox());
+
+    f = build([
+      Reply(
+          200,
+          _session(branding: {
+            'app_name': 'Acme',
+            'logo': 'data:image/png;base64,iVBORw0KGgo=',
+          })),
+    ]);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('A'), findsNothing);
+    expect(drawing(welcomeIllustration), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 

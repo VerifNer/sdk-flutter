@@ -36,6 +36,20 @@ void main() {
         isNot(contains('r="3.6"')));
   });
 
+  test(
+      'the welcome illustration only uses the theme colours, on the same canvas',
+      () {
+    expect(welcomeIllustration, startsWith('<svg viewBox="0 0 240 150"'));
+    expect(welcomeIllustration,
+        isNot(matches(RegExp(r'#[0-9a-f]{3,6}\b', caseSensitive: false))));
+    // The scan line and the frame's corners are the accent.
+    expect(
+        welcomeIllustration,
+        contains(
+            '<rect x="128" y="93" width="88" height="3.5" rx="1.75" fill="var(--vn-acc)" opacity=".85"/>'));
+    expect(welcomeIllustration, endsWith('</g></svg>'));
+  });
+
   test('the illustrations match the React Native SDK, number for number', () {
     // Integer coordinates, as JavaScript prints them.
     expect(documentIllustration(DocumentArt.cni),

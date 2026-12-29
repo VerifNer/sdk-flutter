@@ -234,7 +234,7 @@ class _ChipStepState extends State<ChipStep> with WidgetsBindingObserver {
             child: Semantics(
               liveRegion: true,
               child: Txt(f.t(_note!),
-                  size: 17, height: 25, weight: FontWeight.w500, color: p.bad),
+                  size: 17, height: 25, weight: FontWeight.w400, color: p.bad),
             ),
           );
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
