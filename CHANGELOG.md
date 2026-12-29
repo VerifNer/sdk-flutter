@@ -11,6 +11,11 @@ any release may break).
 
 - The repository is now `VerifNer/flutter-sdk` (it was `VerifNer/sdk-flutter`;
   GitHub redirects the old address).
+- The Android chip reader moves to JMRTD 0.8.11, SCUBA 0.1.2 and Bouncy
+  Castle 1.87, which move together. **Apps with NFC on add one line** to the
+  `packaging` block of `android/app/build.gradle.kts`: `resources.pickFirsts
+  += "META-INF/LICENSE.md"` (see `doc/nfc.md`). Without it the build stops
+  on « 2 files found with path 'META-INF/LICENSE.md' ».
 
 ## [0.1.0-alpha.1] - 2026-12-28
 

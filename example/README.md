@@ -96,7 +96,7 @@ optional (the default here) or required. The SDK's native reader is off by
 default, so the step only appears once the build turns it on:
 `verifnerNfcEnabled=true` in `android/gradle.properties` and
 `$VerifNerNfcEnabled = true` at the top of `ios/Podfile`, plus the few steps
-around them in [doc/nfc.md](../doc/nfc.md) (a packaging line on Android; iOS
+around them in [doc/nfc.md](../doc/nfc.md) (two packaging lines on Android; iOS
 15 and the NFC capability, which needs a paid Apple Developer team, on iOS).
 
 With a test key the chip is read and checked for real. On a local API that
