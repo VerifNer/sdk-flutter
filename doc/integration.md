@@ -189,7 +189,9 @@ Three things to get right:
   app bar, and not inside a scroll view. It paints its own background and
   keeps clear of the status and navigation bars itself.
 - **The back gesture is the flow's.** It walks back through the screens, and
-  on the first one calls `onExit`. Without `onExit` the route pops as usual.
+  on the first one calls `onExit`, as does that screen's close button (top
+  left, where later screens have back). Without `onExit` there is no close
+  button and the route pops as usual.
 - **`onComplete` means "photos received", not "verified".** By default the
   person sees « Vérification envoyée ». Move them to a waiting screen and let
   your server tell the app the outcome. The result is null when the photos

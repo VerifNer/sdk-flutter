@@ -36,7 +36,7 @@ Les paramètres de `VerifNerFlow` :
 | `onComplete` | `ValueChanged<VerificationResult?>?` | | `id`, `verdict`, `score`, `documentType`, `latency`, `createdAt` ; ou null quand les photos sont passées mais que la réponse s'est perdue |
 | `onError` | `ValueChanged<VerifNerFlowError>?` | | Une erreur affichée à la personne : `code` et le `message` qu'elle a lu |
 | `onStep` | `ValueChanged<FlowStep>?` | | `intro`, `document`, `prepare`, `front`, `back`, `chip`, `selfie`, `review`, `uploading`, `result`, `error` |
-| `onExit` | `VoidCallback?` | | Ajoute un bouton fermer sur le dernier écran et sur les erreurs, et gère le retour sur le premier écran |
+| `onExit` | `VoidCallback?` | | Ajoute un bouton fermer sur le premier écran (en haut à gauche, à la place du retour des écrans suivants), sur le dernier écran et sur les erreurs, et gère le retour sur le premier écran |
 
 Le parcours lit la session une fois. Pour une autre session, construisez un
 nouveau parcours, par exemple avec `key: ValueKey(sessionId)`. Il remplit la

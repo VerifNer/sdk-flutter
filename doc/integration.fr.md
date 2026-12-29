@@ -194,8 +194,9 @@ Trois points à soigner :
   propre fond et se tient lui-même à l'écart des barres d'état et de
   navigation.
 - **Le geste retour appartient au parcours.** Il remonte les écrans et, sur
-  le premier, appelle `onExit`. Sans `onExit`, la route se ferme comme
-  d'habitude.
+  le premier, appelle `onExit`, comme le bouton fermer de cet écran (en haut
+  à gauche, à la place du retour des écrans suivants). Sans `onExit`, pas de
+  bouton fermer, et la route se ferme comme d'habitude.
 - **`onComplete` veut dire « photos reçues », pas « vérifié ».** Par défaut
   la personne voit « Vérification envoyée ». Menez-la vers un écran
   d'attente, et laissez votre serveur dire le résultat à l'application. Le

@@ -214,8 +214,8 @@ class VerifNerFlow extends StatefulWidget {
   /// Each step change, for analytics.
   final ValueChanged<FlowStep>? onStep;
 
-  /// Leave the flow: shows a close button on the last screen and on errors,
-  /// and handles the back gesture on the first screen.
+  /// Leave the flow: shows a close button on the first screen, the last
+  /// screen and errors, and handles the back gesture on the first screen.
   final VoidCallback? onExit;
 
   /// Replaces the HTTP client in tests.
@@ -607,6 +607,11 @@ class _VerifNerFlowState extends State<VerifNerFlow> {
 
   // ── Back ────────────────────────────────────────────────────────────────
 
+  /// The page shown is the first and the app can take the person back: it
+  /// shows a close button where later pages have back.
+  bool get _exitsFromHere =>
+      _overlay == null && _history.isEmpty && widget.onExit != null;
+
   bool get _handlesBack =>
       _overlay != null || _history.isNotEmpty || widget.onExit != null;
 
@@ -852,7 +857,10 @@ class _VerifNerFlowState extends State<VerifNerFlow> {
                 // The keyboard pushes the foot up, as a scaffold would.
                 padding: EdgeInsets.only(
                     bottom: MediaQuery.viewInsetsOf(context).bottom),
-                child: body,
+                child: FlowExit(
+                  onExit: _exitsFromHere ? widget.onExit : null,
+                  child: body,
+                ),
               ),
             ),
           ),

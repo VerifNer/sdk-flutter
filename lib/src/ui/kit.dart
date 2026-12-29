@@ -90,6 +90,23 @@ class FlowScope extends InheritedWidget {
       old.branded != branded;
 }
 
+/// Leaving the flow from its first page: a [Screen] with no back button
+/// shows a close button in its place.
+class FlowExit extends InheritedWidget {
+  /// [onExit] null: no close button.
+  const FlowExit({super.key, required this.onExit, required super.child});
+
+  /// The app's `onExit`, while the page shown is the first.
+  final VoidCallback? onExit;
+
+  /// The close button's action above [context], if any.
+  static VoidCallback? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FlowExit>()?.onExit;
+
+  @override
+  bool updateShouldNotify(FlowExit old) => old.onExit != onExit;
+}
+
 /// Text in the flow's font, the text colour by default. [header] marks a
 /// screen title for screen readers and uses the heading font.
 class Txt extends StatelessWidget {
@@ -622,7 +639,8 @@ class Screen extends StatelessWidget {
   /// Progress, 0 to 100.
   final num share;
 
-  /// The back button; none when null.
+  /// The back button; none when null, or close on the first page (see
+  /// [FlowExit]).
   final VoidCallback? onBack;
 
   /// Replaces the progress bar (the welcome screen's language switch).
@@ -658,6 +676,7 @@ class Screen extends StatelessWidget {
     final f = FlowScope.of(context);
     final p = f.palette;
     final centred = center || middle;
+    final exit = onBack == null ? FlowExit.of(context) : null;
     return ColoredBox(
       color: p.bg,
       child: Column(
@@ -673,12 +692,17 @@ class Screen extends StatelessWidget {
                   ConstrainedBox(
                     constraints:
                         const BoxConstraints(minWidth: 44, minHeight: 44),
-                    child: onBack == null
-                        ? null
-                        : IconBtn(
+                    child: onBack != null
+                        ? IconBtn(
                             xml: VnIcons.back,
                             label: f.t(Copy.back),
-                            onTap: onBack!),
+                            onTap: onBack!)
+                        : exit != null
+                            ? IconBtn(
+                                xml: VnIcons.close,
+                                label: f.t(Copy.close),
+                                onTap: exit)
+                            : null,
                   ),
                   Expanded(
                     child: end != null || hideBar

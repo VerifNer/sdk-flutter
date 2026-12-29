@@ -116,18 +116,21 @@ void main() {
     List<VerifNerFlowError> errors,
     List<FlowStep> steps,
     _Links links,
+    List<int> exits,
   }) build(
     List<Step> api, {
     DocumentType? documentType = DocumentType.passport,
     bool selfie = false,
     bool showVerdict = false,
     bool withGallery = true,
+    bool exit = true,
   }) {
     final http = FakeHttp(api);
     final done = <VerificationResult?>[];
     final errors = <VerifNerFlowError>[];
     final steps = <FlowStep>[];
     final links = _Links();
+    final exits = <int>[];
     final picked = File('${_dir.path}/picked.jpg')
       ..writeAsBytesSync(List.filled(4096, 1));
     final flow = VerifNerFlow(
@@ -144,7 +147,7 @@ void main() {
       onComplete: done.add,
       onError: errors.add,
       onStep: steps.add,
-      onExit: () {},
+      onExit: exit ? () => exits.add(exits.length) : null,
       httpClient: http,
       imageOps: _Ops(_dir),
       systemLinks: links,
@@ -156,6 +159,7 @@ void main() {
       errors: errors,
       steps: steps,
       links: links,
+      exits: exits,
     );
   }
 
@@ -267,6 +271,47 @@ void main() {
     await t.tap(find.bySemanticsLabel(Copy.back.of(Lang.en)));
     await settle(t);
     expect(find.text(Copy.welcomeTitle.of(Lang.en)), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the first screen offers close only when the app can take it',
+      (t) async {
+    final close = find.bySemanticsLabel(Copy.close.of(Lang.fr));
+    final back = find.bySemanticsLabel(Copy.back.of(Lang.fr));
+
+    final f = build([Reply(200, _session())], documentType: null);
+    phone(t);
+    await t.pumpWidget(host(f.flow));
+    await settle(t);
+    expect(find.text(Copy.welcomeTitle.of(Lang.fr)), findsOneWidget);
+    expect(close, findsOneWidget, reason: 'close where later pages have back');
+    await t.tap(close);
+    await settle(t);
+    expect(f.exits, hasLength(1));
+
+    await tapText(t, Copy.start);
+    expect(find.text(Copy.docTitle.of(Lang.fr)), findsOneWidget);
+    expect(back, findsOneWidget, reason: 'the next page has back instead');
+    expect(close, findsNothing);
+    await t.pumpWidget(const SizedBox());
+
+    final branded = build([
+      Reply(200, _session(branding: {'show_welcome': false})),
+    ], documentType: null);
+    await t.pumpWidget(host(branded.flow));
+    await settle(t);
+    expect(find.text(Copy.docTitle.of(Lang.fr)), findsOneWidget);
+    expect(close, findsOneWidget,
+        reason: 'without the welcome, the documents are the first page');
+    expect(back, findsNothing);
+    await t.pumpWidget(const SizedBox());
+
+    final without =
+        build([Reply(200, _session())], documentType: null, exit: false);
+    await t.pumpWidget(host(without.flow));
+    await settle(t);
+    expect(find.text(Copy.welcomeTitle.of(Lang.fr)), findsOneWidget);
+    expect(close, findsNothing, reason: 'nothing to close to without onExit');
     await t.pumpWidget(const SizedBox());
   });
 

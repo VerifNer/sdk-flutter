@@ -7,6 +7,12 @@ any release may break).
 
 ## [Unreleased]
 
+### Added
+
+- A close button on the first screen, top left where later screens have
+  back, when the app gives `onExit`: until now only Android's back left the
+  welcome screen, and on iOS nothing did.
+
 ### Changed
 
 - The repository is now `VerifNer/flutter-sdk` (it was `VerifNer/sdk-flutter`;
