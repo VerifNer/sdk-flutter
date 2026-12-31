@@ -135,7 +135,8 @@ jobs:
 
   # Each way an app builds iOS plugins, with and without the NFC reader.
   ios:
-    name: ios (${{ matrix.spm && 'swiftpm' || 'cocoapods' }}${{ matrix.nfc && ', nfc' || '' }})
+    # CocoaPods legs keep the names the ruleset requires: ios, ios (nfc).
+    name: ios${{ matrix.spm && (matrix.nfc && ' (swiftpm, nfc)' || ' (swiftpm)') || (matrix.nfc && ' (nfc)' || '') }}
     runs-on: macos-latest
     timeout-minutes: 30
     strategy:
