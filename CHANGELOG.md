@@ -7,6 +7,8 @@ any release may break).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-31
+
 ### Added
 
 - A close button on the first screen, top left where later screens have
@@ -95,5 +97,6 @@ id and a one-time client token, never a secret key.
   colours, the signed webhook updates the account, and a developer panel
   shows each step.
 
-[Unreleased]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.1...HEAD
+[Unreleased]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.2...HEAD
+[0.1.0-alpha.2]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/VerifNer/flutter-sdk/releases/tag/v0.1.0-alpha.1

@@ -55,7 +55,7 @@ so they fit any app.
 **1. Install**
 
 ```sh
-flutter pub add 'verifner_flutter:^0.1.0-alpha.1'
+flutter pub add 'verifner_flutter:^0.1.0-alpha.2'
 ```
 
 Add the camera permission text on iOS (`ios/Runner/Info.plist`):
