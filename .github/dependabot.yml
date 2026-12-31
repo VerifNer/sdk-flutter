@@ -18,10 +18,25 @@ updates:
     versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
 
-  # The NFC reader's libraries (JMRTD, SCUBA, Bouncy Castle) are pinned in
-  # android/build.gradle: security fixes to them must reach the next release.
+  - package-ecosystem: pub
+    directory: /nfc
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 5
+
+  # The plugin's own build tools.
   - package-ecosystem: gradle
     directory: /android
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  # The NFC reader's libraries (JMRTD, SCUBA, Bouncy Castle) are pinned in
+  # nfc/android/build.gradle: security fixes to them must reach the next
+  # release.
+  - package-ecosystem: gradle
+    directory: /nfc/android
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

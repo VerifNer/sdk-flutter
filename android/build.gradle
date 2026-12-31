@@ -1,11 +1,7 @@
 // The native side of verifner_flutter: the photo crop and encoder
-// (VerifNerImage), always built, and the NFC chip reader, which an app turns
-// on with
-//   verifnerNfcEnabled=true
-// in its android/gradle.properties (see doc/nfc.md). Off, the default, only
-// a stub is compiled: no reader, no extra dependency, no NFC permission, and
-// `ChipReader.availability()` answers unavailable. The same switch as the
-// React Native SDK's.
+// (VerifNerImage) and the settings and links the screens open. The NFC chip
+// reader is the verifner_flutter_nfc package (see doc/nfc.md): an app that
+// does not add it gets no extra dependency and no NFC permission.
 group = "com.verifner.verifner_flutter"
 version = "1.0-SNAPSHOT"
 
@@ -42,9 +38,6 @@ if (!builtInKotlin) {
     pluginManager.apply("kotlin-android")
 }
 
-def nfcProperty = rootProject.findProperty("verifnerNfcEnabled") ?: findProperty("verifnerNfcEnabled")
-def nfcEnabled = nfcProperty != null && nfcProperty.toString().toBoolean()
-
 android {
     namespace = "com.verifner.verifner_flutter"
 
@@ -56,17 +49,14 @@ android {
     }
 
     sourceSets {
-        main.java.srcDirs += ["src/main/kotlin", nfcEnabled ? "src/nfc/kotlin" : "src/nonfc/kotlin"]
-        // The NFC permission only reaches apps that turned the reader on.
-        main.manifest.srcFile nfcEnabled ? "src/nfc/AndroidManifest.xml" : "src/main/AndroidManifest.xml"
+        main.java.srcDirs += "src/main/kotlin"
         test.java.srcDirs += "src/test/kotlin"
     }
 
     defaultConfig {
-        // ExifInterface reads a stream, and IsoDep reader mode is reliable,
-        // from Android 7.
+        // ExifInterface reads a stream from Android 7.
         minSdk = 24
-        consumerProguardFiles nfcEnabled ? "consumer-rules-nfc.pro" : "consumer-rules.pro"
+        consumerProguardFiles "consumer-rules.pro"
     }
 
     testOptions {
@@ -85,12 +75,5 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 }
 
 dependencies {
-    if (nfcEnabled) {
-        // ICAO 9303 on Android: BAC, PACE and secure messaging. LGPL-3.0, used as a library.
-        implementation("org.jmrtd:jmrtd:0.8.11")
-        implementation("net.sf.scuba:scuba-sc-android:0.1.2")
-        // PACE needs brainpool curves the platform's cut-down provider does not have.
-        implementation("org.bouncycastle:bcprov-jdk18on:1.87")
-    }
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 }

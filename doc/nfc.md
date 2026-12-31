@@ -4,52 +4,54 @@ Reads the chip of a passport, or of an ID card with a chip, and hands back
 the raw files for the VerifNer API to authenticate. The paper Nigerien CNI
 has no chip. Android and iOS only. The same reader as the React Native SDK.
 
-The reader is **off by default**: an app that does not turn it on compiles a
-stub, gets no extra dependency or permission, keeps its iOS minimum, and
-`ChipReader().availability()` answers `NfcState.unavailable`.
+The reader is a **separate package**, `verifner_flutter_nfc`. An app that
+does not add it carries no NFC library and no NFC permission, keeps iOS 13
+as its minimum, and `ChipReader().availability()` answers
+`NfcState.unavailable`.
 
-Status: builds on Android and iOS with the reader on and off. The example
-app has read an ID card's chip on an Android phone; not yet run on an
-iPhone.
+Status: builds on Android and iOS, with CocoaPods and with the Swift Package
+Manager. The example app has read an ID card's chip on an Android phone
+(with the reader built into `verifner_flutter` 0.1.0-alpha.2, the same
+code); not yet run on an iPhone.
 
-## Turning it on
+## Adding it
+
+```sh
+flutter pub add verifner_flutter_nfc
+```
+
+It needs `verifner_flutter` 0.1.0-alpha.3 or later. Up to 0.1.0-alpha.2 the
+reader was inside `verifner_flutter` and turned on with
+`verifnerNfcEnabled=true` (Android) and `$VerifNerNfcEnabled = true` (iOS
+Podfile): remove those lines when you upgrade, they no longer do anything.
+
+Then the platform set-up, which an app library cannot do for the app.
 
 **Android** (`minSdk 24`)
 
-1. In `android/gradle.properties`:
+JMRTD brings two BouncyCastle jars that carry the same two files: a
+metadata file, which the app does not need, and BouncyCastle's licence, of
+which it keeps one copy. In `android/app/build.gradle.kts`:
 
-   ```properties
-   verifnerNfcEnabled=true
-   ```
+```kotlin
+android {
+    packaging {
+        resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        resources.pickFirsts += "META-INF/LICENSE.md"
+    }
+}
+```
 
-2. JMRTD brings two BouncyCastle jars that carry the same two files: a
-   metadata file, which the app does not need, and BouncyCastle's licence,
-   of which it keeps one copy. In `android/app/build.gradle.kts`:
-
-   ```kotlin
-   android {
-       packaging {
-           resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
-           resources.pickFirsts += "META-INF/LICENSE.md"
-       }
-   }
-   ```
-
-   An app library cannot set this for the app: without these lines the
-   build stops on « 2 files found with path ».
-
-The `NFC` permission then comes with the package's manifest, declared as not
-required so the app still installs on phones without NFC.
+Without these lines the build stops on « 2 files found with path ». The
+`NFC` permission comes with the package's manifest, declared as not required
+so the app still installs on phones without NFC.
 
 **iOS** (iOS 15, iPhone 7 or later; no iPad)
 
-1. At the top of `ios/Podfile`, and `platform :ios, '15.0'`, then
-   `pod install`:
-
-   ```ruby
-   $VerifNerNfcEnabled = true
-   ```
-
+1. iOS 15 as the app's minimum: « Minimum Deployments » of the Runner
+   target in Xcode, and, if the app is on CocoaPods, `platform :ios, '15.0'`
+   at the top of `ios/Podfile`. Apps on the Swift Package Manager get
+   NFCPassportReader through it; apps on CocoaPods through `pod install`.
 2. Capability "Near Field Communication Tag Reading" (entitlement
    `com.apple.developer.nfc.readersession.formats` = `TAG`). It needs a paid
    Apple Developer team.
@@ -64,8 +66,9 @@ required so the app still installs on phones without NFC.
 
 ## Headless use
 
-The guided flow's chip step comes with the screens. Until then, or to build
-your own:
+The guided flow has its chip step (`VerifNerFlow(nfc: …)`, see
+[reference.md](reference.md#nfc-chip-reading-optional)). To build your own
+screens:
 
 ```dart
 import 'package:verifner_flutter/verifner_flutter.dart';
@@ -116,9 +119,10 @@ signed. Nothing read from the chip is logged or kept on the phone.
 
 | Where | What |
 |---|---|
-| `lib/src/nfc/` | `mrz_key.dart` (pure), `chip_data.dart`, `chip_reader.dart` (the channel to the native side). Tests in `test/chip_reader_test.dart` and `test/mrz_key_test.dart`. |
-| `android/` | `VerifNerNfc.kt` (reader mode). `src/nfc` holds the reader on JMRTD 0.8.11 + BouncyCastle 1.87 (PACE when the chip offers it, else BAC), `src/nonfc` the stub. `build.gradle` picks one from `verifnerNfcEnabled`. |
-| `ios/` | `Classes/nfc` holds the reader on NFCPassportReader 2.x (CoreNFC), `Classes/nonfc` the stub. The podspec picks one from `$VerifNerNfcEnabled` (or `VERIFNER_NFC=1`). |
+| `lib/src/nfc/` | `mrz_key.dart` (pure), `chip_data.dart`, `chip_reader.dart` (the channels to the native side, `com.verifner.flutter/nfc` and `…/nfc/progress`). Tests in `test/chip_reader_test.dart` and `test/mrz_key_test.dart`. |
+| `nfc/` | The `verifner_flutter_nfc` package: only native code that answers those channels, and a Dart library that re-exports the chip types. |
+| `nfc/android/` | `VerifNerNfcPlugin.kt` registers the channels, `VerifNerNfc.kt` waits in reader mode, `ChipReader.kt` reads on JMRTD 0.8.11 + BouncyCastle 1.87 (PACE when the chip offers it, else BAC). |
+| `nfc/ios/` | `VerifNerNfcPlugin.swift` registers the channels, `VerifNerNfc.swift` reads on NFCPassportReader 2.3 (CoreNFC). `verifner_flutter_nfc/Package.swift` for the Swift Package Manager, `verifner_flutter_nfc.podspec` for CocoaPods, the same sources. |
 
 Licences of what the reader pulls in: JMRTD LGPL-3.0 (linked as a library;
 list it in the app's notices), NFCPassportReader MIT, BouncyCastle MIT,

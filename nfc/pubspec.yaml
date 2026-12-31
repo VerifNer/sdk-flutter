@@ -1,0 +1,40 @@
+name: verifner_flutter_nfc
+description: >-
+  The NFC chip reader of verifner_flutter: reads the chip of a passport or ID
+  card for the VerifNer API to authenticate. Add it next to verifner_flutter.
+version: 0.1.0-alpha.1
+homepage: https://docs.verifner.com
+repository: https://github.com/VerifNer/flutter-sdk/tree/main/nfc
+issue_tracker: https://github.com/VerifNer/flutter-sdk/issues
+documentation: https://github.com/VerifNer/flutter-sdk/blob/main/doc/nfc.md
+topics:
+  - identity
+  - kyc
+  - verification
+  - nfc
+  - passport
+
+environment:
+  sdk: ^3.6.0
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The reader answers the channels of this version's ChipReader; versions
+  # before 0.1.0-alpha.3 answered them themselves.
+  verifner_flutter: ^0.1.0-alpha.3
+
+dev_dependencies:
+  flutter_lints: '>=5.0.0 <7.0.0'
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.verifner.verifner_flutter_nfc
+        pluginClass: VerifNerNfcPlugin
+      ios:
+        pluginClass: VerifNerNfcPlugin

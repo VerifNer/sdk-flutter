@@ -4,8 +4,9 @@
 // document. The paper Nigerien CNI has no chip. The same contract as the
 // React Native SDK's src/nfc/reader.ts.
 //
-// The native reader is only compiled when the app turns it on (see
-// doc/nfc.md); without it every call answers "unavailable".
+// The native reader is the verifner_flutter_nfc package (see doc/nfc.md):
+// without it nobody answers these channels and every call answers
+// "unavailable".
 import 'dart:async';
 import 'dart:convert';
 
@@ -64,7 +65,7 @@ enum ChipReadError {
   /// iOS sheet timed out.
   cancelled,
 
-  /// No NFC, NFC off, or the app was built without the reader.
+  /// No NFC, NFC off, or no verifner_flutter_nfc in the app.
   unavailable,
 
   /// Another reading is in progress.
@@ -89,7 +90,8 @@ final class ChipReadException implements Exception {
   String toString() => 'ChipReadException(${error.name}): $message';
 }
 
-/// The native NFC reader. Android waits silently: show a "hold the phone on
+/// The native NFC reader, which the verifner_flutter_nfc package provides.
+/// Android waits silently: show a "hold the phone on
 /// the document" screen and call [cancel] to stop. iOS shows its own sheet.
 final class ChipReader {
   /// The native NFC reader.
@@ -176,7 +178,9 @@ final class ChipReader {
       );
     } on MissingPluginException {
       throw const ChipReadException(
-          ChipReadError.unavailable, 'NFC chip reading needs Android or iOS');
+          ChipReadError.unavailable,
+          'NFC chip reading needs the verifner_flutter_nfc package, '
+          'on Android or iOS');
     } finally {
       await sub?.cancel();
     }

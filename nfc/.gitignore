@@ -1,0 +1,6 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+# A library does not commit its lock file.
+/pubspec.lock

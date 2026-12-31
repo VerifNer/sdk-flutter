@@ -153,7 +153,7 @@ shows the reasons for a verdict.
 ## MASVS-CODE
 
 **CODE-1: up-to-date platform.** Flutter 3.27 or newer; Android 7.0 (API 24)
-or newer; iOS 13.0 or newer, 15.0 with the NFC reader.
+or newer; iOS 13.0 or newer, 15.0 with the NFC reader (`verifner_flutter_nfc`).
 
 **CODE-2 (forced updates) is outside MAS-L1.** It belongs to the app in any
 case.
@@ -161,8 +161,8 @@ case.
 **CODE-3: no components with known vulnerabilities.**
 
 - **Dependencies:** `camera`, `http`, `http_parser` and `meta`, all
-  published by the Dart and Flutter teams. With the NFC reader on, JMRTD,
-  SCUBA and Bouncy Castle on Android and NFCPassportReader on iOS.
+  published by the Dart and Flutter teams. With `verifner_flutter_nfc`,
+  JMRTD, SCUBA and Bouncy Castle on Android and NFCPassportReader on iOS.
 - **Checks:** Dependabot watches the pub packages, the Gradle dependencies
   and the GitHub Actions, and CI runs on every change, on the oldest and the
   newest supported Flutter.

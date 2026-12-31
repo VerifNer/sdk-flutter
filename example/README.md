@@ -92,12 +92,17 @@ over https.
 ## The chip (NFC)
 
 The panel's « Lecture de la puce (NFC) » sets the flow's `nfc` policy: off,
-optional (the default here) or required. The SDK's native reader is off by
-default, so the step only appears once the build turns it on:
-`verifnerNfcEnabled=true` in `android/gradle.properties` and
-`$VerifNerNfcEnabled = true` at the top of `ios/Podfile`, plus the few steps
-around them in [doc/nfc.md](../doc/nfc.md) (two packaging lines on Android; iOS
-15 and the NFC capability, which needs a paid Apple Developer team, on iOS).
+optional (the default here) or required. The reader is the
+`verifner_flutter_nfc` package, which this example leaves out, so the step
+only appears once you add it from this folder:
+
+```sh
+flutter pub add 'verifner_flutter_nfc:{"path":"../nfc"}'
+```
+
+plus the few steps of [doc/nfc.md](../doc/nfc.md) (two packaging lines on
+Android; iOS 15 and the NFC capability, which needs a paid Apple Developer
+team, on iOS). Leave that change out of your commits.
 
 With a test key the chip is read and checked for real. On a local API that
 does not have the issuing state's signers on file, `chip_authenticity` warns

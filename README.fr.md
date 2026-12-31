@@ -46,7 +46,7 @@ Trois acteurs, et une règle : **la clé secrète reste sur votre serveur**.
 |---|---|---|
 | Flutter | 3.27 ou plus récent (Dart 3.6) | 3.27 et la dernière stable, en CI |
 | Android | 7.0 (API 24) ou plus récent | Émulateur ; téléphones avant la 0.1.0 |
-| iOS | 13.0 ou plus récent ; 15.0 avec le lecteur NFC | Compile ; pas encore lancé sur un iPhone |
+| iOS | 13.0 ou plus récent ; 15.0 avec le lecteur NFC ; CocoaPods ou Swift Package Manager | Compile ; pas encore lancé sur un iPhone |
 | Plugin `camera` | 0.11.1 à 0.12 (installé avec le SDK) | 0.12 |
 
 Aucune dépendance à Material ou Cupertino : les écrans sont faits de simples
@@ -121,7 +121,7 @@ complets construits ainsi.
   [couleurs et polices](doc/reference.fr.md#vos-couleurs-et-vos-polices),
   [erreurs](doc/reference.fr.md#erreurs-affichées-dans-lapplication),
   [utilisation sans interface](doc/reference.fr.md#utilisation-sans-interface)
-- [Lecture de la puce NFC](doc/nfc.md) (facultative, désactivée par défaut ; en anglais)
+- [Lecture de la puce NFC](doc/nfc.md) (facultative : le paquet `verifner_flutter_nfc` ; en anglais)
 - [Évaluation de sécurité](doc/security/masvs.md) (OWASP MASVS, MAS-L1 ; en anglais)
 - [Journal des modifications](./CHANGELOG.md) (en anglais)
 

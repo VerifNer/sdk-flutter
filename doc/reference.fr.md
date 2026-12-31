@@ -30,7 +30,7 @@ Les paramètres de `VerifNerFlow` :
 | `country` | `String?` | Niger | Le pays émetteur choisi au départ, en alpha-3 (`'SEN'`) ou alpha-2 |
 | `countries` | `List<String>?` | tous les pays | Les pays parmi lesquels la personne choisit. Le passeport est proposé pour chacun, la carte d'identité seulement là où VerifNer la lit (Niger, Mali, Burkina Faso, Sénégal, Côte d'Ivoire, Ghana). Avec un seul pays, le choix n'est pas affiché |
 | `flags` | `String?` | `defaultFlagsUrl` | Adresse de base des drapeaux ronds (`<url>/sn.svg`, cdn.verifner.com par défaut), ou `null` pour le code du pays dans un disque |
-| `nfc` | `NfcPolicy` | `.off` | Après les photos du document, lire sa puce en NFC et l'envoyer avec elles : `.optional` ou `.required`. Demande le lecteur natif activé ([doc/nfc.md](nfc.md), en anglais). Voyez [Lecture de la puce NFC](#lecture-de-la-puce-nfc-facultatif) |
+| `nfc` | `NfcPolicy` | `.off` | Après les photos du document, lire sa puce en NFC et l'envoyer avec elles : `.optional` ou `.required`. Demande le paquet `verifner_flutter_nfc` ([doc/nfc.md](nfc.md), en anglais). Voyez [Lecture de la puce NFC](#lecture-de-la-puce-nfc-facultatif) |
 | `showVerdict` | `bool` | `false` | Afficher le verdict (vérifié, en cours d'examen, non confirmé), jamais ses raisons. Par défaut : « Vérification envoyée » |
 | `pickImage` | `Future<ImageFile?> Function()?` | | Proposer la galerie pour les photos du document (jamais le selfie). Voyez [Galerie](#galerie) |
 | `onComplete` | `ValueChanged<VerificationResult?>?` | | `id`, `verdict`, `score`, `documentType`, `latency`, `createdAt` ; ou null quand les photos sont passées mais que la réponse s'est perdue |
@@ -176,8 +176,8 @@ ses propres photos de la même façon.
 ## Lecture de la puce NFC (facultatif)
 
 Les passeports et les cartes d'identité à puce portent une copie de leurs
-données signée par l'État émetteur. Avec le lecteur NFC activé, ajoutez un
-paramètre :
+données signée par l'État émetteur. Avec le paquet `verifner_flutter_nfc`
+dans l'app, ajoutez un paramètre :
 
 ```dart
 VerifNerFlow(/* … */ nfc: NfcPolicy.optional) // ou NfcPolicy.required
@@ -206,10 +206,10 @@ Le choix de la personne n'est pas la décision : avec `.optional`, votre
 serveur ou une règle Flux décide de ce que vaut une vérification sans
 `chip_authenticity`.
 
-Le lecteur est **désactivé par défaut** : il n'est compilé que si
-l'application le demande. Son activation (une ligne par plateforme, plus la
-capacité NFC sur iOS), l'utilisation sans interface et son état sont dans
-[doc/nfc.md](nfc.md) (en anglais).
+Le lecteur est un paquet à part, `verifner_flutter_nfc` : une app qui ne
+l'ajoute pas n'a ni bibliothèque NFC ni permission NFC. Son ajout (plus
+quelques lignes par plateforme et la capacité NFC sur iOS), l'utilisation
+sans interface et son état sont dans [doc/nfc.md](nfc.md) (en anglais).
 
 ## Données et vie privée
 

@@ -27,6 +27,8 @@ jobs:
         working-directory: example
       - run: dart pub get
         working-directory: example/server
+      - run: flutter pub get
+        working-directory: nfc
       - name: Formatting
         run: dart format --output=none --set-exit-if-changed .
       - name: Analysis
@@ -35,6 +37,15 @@ jobs:
       # before a release finds it.
       - name: Publish dry run
         run: flutter pub publish --dry-run
+      # Pub reads ignore files from the top of the repository, where
+      # .pubignore leaves nfc/ out of verifner_flutter: drop that line first.
+      # Its pubspec_overrides.yaml (left out of the archive) points it at the
+      # verifner_flutter next to it; pub only hints about that.
+      - name: Publish dry run (verifner_flutter_nfc)
+        run: |
+          sed -i '/^\/nfc\/$/d' ../.pubignore
+          flutter pub publish --dry-run
+        working-directory: nfc
       - name: Example server tests
         run: dart test
         working-directory: example/server
@@ -57,6 +68,8 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
+      - run: flutter test
+        working-directory: nfc
 
   # The native side compiled into a new app made from each end's own
   # template (Flutter 3.27 apps use AGP 8, the newest AGP 9), and its JVM
@@ -72,7 +85,7 @@ jobs:
         flutter: ['3.27.x', 'stable']
         nfc: [false]
         include:
-          # The NFC reader turned on, as doc/nfc.md says.
+          # With verifner_flutter_nfc, set up as doc/nfc.md says.
           - flutter: stable
             nfc: true
     steps:
@@ -95,11 +108,15 @@ jobs:
           dart pub add "verifner_flutter:{\"path\":\"$GITHUB_WORKSPACE\"}"
           # The plugin needs Android 7 (API 24), above older templates' floor.
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle*
-      - name: Turn the NFC reader on
+      - name: Add the NFC reader
         if: matrix.nfc
-        working-directory: ${{ runner.temp }}/app/android
+        working-directory: ${{ runner.temp }}/app
         run: |
-          echo "verifnerNfcEnabled=true" >> gradle.properties
+          # verifner_flutter_nfc asks for the verifner_flutter of its own
+          # release, which may not be the version on this branch yet.
+          printf 'dependency_overrides:\n  verifner_flutter:\n    path: %s\n' "$GITHUB_WORKSPACE" > pubspec_overrides.yaml
+          dart pub add "verifner_flutter_nfc:{\"path\":\"$GITHUB_WORKSPACE/nfc\"}"
+          cd android
           python3 - <<'PY'
           p = "app/build.gradle.kts"
           s = open(p).read()
@@ -109,7 +126,7 @@ jobs:
       - name: Build
         working-directory: ${{ runner.temp }}/app
         run: flutter build apk --debug
-      - name: The NFC permission only with the reader on
+      - name: The NFC permission only with the reader
         working-directory: ${{ runner.temp }}/app
         run: |
           aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
@@ -120,13 +137,16 @@ jobs:
         working-directory: ${{ runner.temp }}/app/android
         run: ./gradlew :verifner_flutter:testDebugUnitTest
 
+  # Each way an app builds iOS plugins, with and without the NFC reader.
   ios:
-    name: ios${{ matrix.nfc && ' (nfc)' || '' }}
+    # CocoaPods legs keep the names the ruleset requires: ios, ios (nfc).
+    name: ios${{ matrix.spm && (matrix.nfc && ' (swiftpm, nfc)' || ' (swiftpm)') || (matrix.nfc && ' (nfc)' || '') }}
     runs-on: macos-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
+        spm: [false, true]
         nfc: [false, true]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -134,18 +154,37 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Turn the NFC reader on
-        if: matrix.nfc
-        working-directory: example/ios
+      - name: Swift Package Manager ${{ matrix.spm && 'on' || 'off' }}
+        working-directory: example
         run: |
-          sed -i '' "s/^# platform :ios, '[0-9.]*'/platform :ios, '15.0'/" Podfile
-          { echo '$VerifNerNfcEnabled = true'; cat Podfile; } > Podfile.new && mv Podfile.new Podfile
+          python3 - "${{ matrix.spm }}" <<'PY'
+          import re, sys
+          s = open("pubspec.yaml").read()
+          line = "  config:\n    enable-swift-package-manager: %s\n" % sys.argv[1]
+          open("pubspec.yaml", "w").write(re.sub(r"(?m)^flutter:\n", "flutter:\n" + line, s, count=1))
+          PY
+      - name: Add the NFC reader, iOS 15
+        if: matrix.nfc
+        working-directory: example
+        run: |
+          printf 'dependency_overrides:\n  verifner_flutter:\n    path: ..\n' > pubspec_overrides.yaml
+          flutter pub add 'verifner_flutter_nfc:{"path":"../nfc"}'
+          sed -i '' "s/^# platform :ios, '[0-9.]*'/platform :ios, '15.0'/" ios/Podfile
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 1[0-9].0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/' ios/Runner.xcodeproj/project.pbxproj
       - name: Build the example
         working-directory: example
         run: flutter build ios --simulator --debug --no-codesign
-      - name: The NFC library only with the reader on
+      - name: Built the way the matrix says, NFC library only with the reader
         working-directory: example/ios
         run: |
-          if grep -q NFCPassportReader Podfile.lock; then has=true; else has=false; fi
-          echo "NFCPassportReader installed: $has"
+          generated=Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift
+          if [ -f "$generated" ] && grep -q '"verifner_flutter"' "$generated"; then spm=true; else spm=false; fi
+          echo "verifner_flutter through the Swift Package Manager: $spm"
+          test "$spm" = "${{ matrix.spm }}"
+          has=false
+          if [ -f Podfile.lock ] && grep -q NFCPassportReader Podfile.lock; then has=true; fi
+          for f in $(find . -name Package.resolved); do
+            if grep -qi nfcpassportreader "$f"; then has=true; fi
+          done
+          echo "NFCPassportReader in the build: $has"
           test "$has" = "${{ matrix.nfc }}"

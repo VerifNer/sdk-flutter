@@ -50,7 +50,9 @@ internet to read.
   `test/`; `lib/verifner_flutter.dart` is the public API, and anything not
   exported there is private. Native code (`android/`, `ios/`) is limited to
   the photo crop and encoder, which write only to the app's private cache or
-  memory; the NFC chip reader, which must stay off by default; and the
+  memory; the NFC chip reader, which lives only in the separate
+  `verifner_flutter_nfc` package (`nfc/`), so an app without it carries no
+  NFC library or permission; and the
   system links (`VerifNerSystem`: the app's settings, the NFC settings, and
   an https link), which open nothing else. Never add other native code or a
   new dependency without a discussion first.

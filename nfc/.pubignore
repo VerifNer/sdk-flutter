@@ -1,0 +1,16 @@
+# What pub leaves out of the package on pub.dev. Pub reads this file
+# instead of .gitignore in this folder, so the git rules are repeated.
+.DS_Store
+.idea/
+.vscode/
+*.log
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+pubspec.lock
+.env
+.env.*
+
+# For working on this package next to verifner_flutter, not for its users.
+pubspec_overrides.yaml
