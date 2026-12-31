@@ -26,5 +26,7 @@ doc/api/
 /tool/
 /example/integration_test/fixtures/
 
-# The verifner_flutter_nfc package, published on its own
+# The verifner_flutter_nfc package, published on its own. Pub reads ignore
+# files from the top of the git repository, so this line also hides nfc/
+# from its own publishing: the NFC dry run and release drop it first.
 /nfc/

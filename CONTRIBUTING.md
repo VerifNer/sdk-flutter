@@ -114,6 +114,17 @@ Maintainers only. A version is a tag; CI does the rest.
 `nfc/CHANGELOG.md`, then the tag `verifner_flutter_nfc-vX.Y.Z`, which
 `.github/workflows/release-nfc.yml` checks, releases and publishes. Raise its
 `verifner_flutter` constraint when the channels between the two change.
+Pub reads ignore files from the top of the repository, and the top
+`.pubignore` leaves `nfc/` out of `verifner_flutter`: to publish
+`verifner_flutter_nfc` by hand (its first version), drop that line and its
+`pubspec_overrides.yaml` first, once the `verifner_flutter` it needs is on
+pub.dev, then put them back:
+
+```sh
+sed -i '' '/^\/nfc\/$/d' .pubignore && rm nfc/pubspec_overrides.yaml
+(cd nfc && flutter pub publish)
+git checkout -- .pubignore nfc/pubspec_overrides.yaml
+```
 
 The first version of the package was published by hand
 (`flutter pub publish`), since pub.dev turns on automated publishing only

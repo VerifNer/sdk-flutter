@@ -37,10 +37,14 @@ jobs:
       # before a release finds it.
       - name: Publish dry run
         run: flutter pub publish --dry-run
+      # Pub reads ignore files from the top of the repository, where
+      # .pubignore leaves nfc/ out of verifner_flutter: drop that line first.
       # Its pubspec_overrides.yaml (left out of the archive) points it at the
       # verifner_flutter next to it; pub only hints about that.
       - name: Publish dry run (verifner_flutter_nfc)
-        run: flutter pub publish --dry-run
+        run: |
+          sed -i '/^\/nfc\/$/d' ../.pubignore
+          flutter pub publish --dry-run
         working-directory: nfc
       - name: Example server tests
         run: dart test
