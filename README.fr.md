@@ -57,7 +57,7 @@ widgets Flutter, et s'intègrent à toute application.
 **1. Installer**
 
 ```sh
-flutter pub add 'verifner_flutter:^0.1.0-alpha.2'
+flutter pub add 'verifner_flutter:^0.1.0-alpha.3'
 ```
 
 Ajoutez le texte de l'autorisation caméra sur iOS (`ios/Runner/Info.plist`) :
