@@ -68,7 +68,7 @@ même chose en Dart.
 ## Étape 2 : installer le SDK
 
 ```sh
-flutter pub add 'verifner_flutter:^0.1.0-alpha.1'
+flutter pub add 'verifner_flutter:^0.1.0-alpha.2'
 ```
 
 Il apporte le plugin officiel [`camera`](https://pub.dev/packages/camera) et
