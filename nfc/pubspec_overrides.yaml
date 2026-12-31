@@ -1,0 +1,5 @@
+# Work on this package against the verifner_flutter next to it, not the one
+# on pub.dev. Left out of the published package (.pubignore).
+dependency_overrides:
+  verifner_flutter:
+    path: ..

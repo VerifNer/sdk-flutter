@@ -5,7 +5,6 @@ import android.os.Looper
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
-import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.ExecutorService
@@ -13,14 +12,11 @@ import java.util.concurrent.Executors
 
 /**
  * The package's native side: the photo work of [VerifNerImage], off the main
- * thread, the NFC chip reader ([VerifNerNfc]), a stub unless the app turned
- * it on, and the settings and links the screens open ([VerifNerSystem]).
+ * thread, and the settings and links the screens open ([VerifNerSystem]).
+ * The NFC chip reader is the verifner_flutter_nfc package.
  */
 class VerifNerPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
-    private var nfcMethods: MethodChannel? = null
-    private var nfcEvents: EventChannel? = null
-    private var nfc: VerifNerNfc? = null
     private var systemChannel: MethodChannel? = null
     private var system: VerifNerSystem? = null
     private var image: VerifNerImage? = null
@@ -35,41 +31,28 @@ class VerifNerPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHan
         channel = MethodChannel(binding.binaryMessenger, "com.verifner.flutter/image").apply {
             setMethodCallHandler(this@VerifNerPlugin)
         }
-        val reader = VerifNerNfc(binding.applicationContext)
-        nfc = reader
-        nfcMethods = MethodChannel(binding.binaryMessenger, "com.verifner.flutter/nfc").apply { setMethodCallHandler(reader) }
-        nfcEvents = EventChannel(binding.binaryMessenger, "com.verifner.flutter/nfc/progress").apply { setStreamHandler(reader) }
         val sys = VerifNerSystem(binding.applicationContext)
         system = sys
         systemChannel = MethodChannel(binding.binaryMessenger, "com.verifner.flutter/system").apply { setMethodCallHandler(sys) }
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
-        nfc?.activity = binding.activity
         system?.activity = binding.activity
     }
 
     override fun onDetachedFromActivityForConfigChanges() {
-        nfc?.activity = null
         system?.activity = null
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) = onAttachedToActivity(binding)
 
     override fun onDetachedFromActivity() {
-        nfc?.activity = null
         system?.activity = null
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel?.setMethodCallHandler(null)
         channel = null
-        nfcMethods?.setMethodCallHandler(null)
-        nfcMethods = null
-        nfcEvents?.setStreamHandler(null)
-        nfcEvents = null
-        nfc?.dispose()
-        nfc = null
         systemChannel?.setMethodCallHandler(null)
         systemChannel = null
         system = null

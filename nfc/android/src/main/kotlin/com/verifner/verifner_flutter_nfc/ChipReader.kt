@@ -1,4 +1,4 @@
-package com.verifner.verifner_flutter
+package com.verifner.verifner_flutter_nfc
 
 import android.nfc.Tag
 import android.nfc.TagLostException
@@ -21,8 +21,6 @@ import java.security.Security
  * off the main thread.
  */
 internal object ChipReader {
-    const val AVAILABLE = true
-
     /** DG2 is 15–30 KB and takes several seconds; a short IsoDep timeout loses the tag. */
     private const val TIMEOUT_MS = 10_000
 

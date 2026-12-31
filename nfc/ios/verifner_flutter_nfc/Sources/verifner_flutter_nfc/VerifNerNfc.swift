@@ -3,7 +3,7 @@ import Flutter
 import Foundation
 import NFCPassportReader
 
-/// The iOS side of `ChipReader` (lib/src/nfc/chip_reader.dart), the same as
+/// The iOS side of verifner_flutter's `ChipReader` (lib/src/nfc/chip_reader.dart), the same as
 /// the React Native SDK's: reads EF.SOD, EF.DG1 and (optionally) EF.DG2 with
 /// CoreNFC. iOS shows its own NFC sheet; the person holds the top of the
 /// iPhone on the document. Never logs the key or the files.

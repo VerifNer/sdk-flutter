@@ -29,10 +29,14 @@ This is a single Flutter package:
   `src/native/` the channels to the native side, `src/nfc/` the chip reader,
   and `src/ui/` the screens (plain `widgets.dart`, never Material or
   Cupertino) with `VerifNerFlow` in `verifner_flow.dart`.
-- The native side in `android/` (Kotlin) and `ios/` (Swift): the photo crop
-  and encoder and the NFC chip reader, the same code as the React Native
-  SDK's, and the system links (the app's settings, the NFC settings, an https
-  link).
+- The native side in `android/` (Kotlin) and `ios/verifner_flutter/`
+  (Swift, a Swift package whose sources the podspec builds too): the photo
+  crop and encoder and the system links (the app's settings, the NFC
+  settings, an https link).
+- `nfc/`, the `verifner_flutter_nfc` package: the NFC chip reader, the same
+  code as the React Native SDK's, answering the channels of
+  `lib/src/nfc/chip_reader.dart`. Released with its own tag (see
+  Releasing).
 - The documentation in `doc/`, in English and French (`*.fr.md`): change
   both together. `doc/security/masvs.md` is written from the code; a change
   to storage, logging, network or permissions updates it.
@@ -103,6 +107,13 @@ Maintainers only. A version is a tag; CI does the rest.
    Release from the changelog (a prerelease for `-alpha.N` and the like),
    and publishes to pub.dev through GitHub's OpenID Connect: no token is
    stored anywhere.
+
+`verifner_flutter_nfc` (`nfc/`) is released the same way, right after the
+`verifner_flutter` release it goes with: its version in `nfc/pubspec.yaml`,
+`nfc/lib/verifner_flutter_nfc.dart` and the podspec, a section in
+`nfc/CHANGELOG.md`, then the tag `verifner_flutter_nfc-vX.Y.Z`, which
+`.github/workflows/release-nfc.yml` checks, releases and publishes. Raise its
+`verifner_flutter` constraint when the channels between the two change.
 
 The first version of the package was published by hand
 (`flutter pub publish`), since pub.dev turns on automated publishing only

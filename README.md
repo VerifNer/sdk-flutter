@@ -44,7 +44,7 @@ Three parties, and one rule: **the secret key stays on your server**.
 |---|---|---|
 | Flutter | 3.27 or newer (Dart 3.6) | 3.27 and the latest stable, in CI |
 | Android | 7.0 (API 24) or newer | Emulator; phones before 0.1.0 |
-| iOS | 13.0 or newer; 15.0 with the NFC reader | Builds; not yet run on an iPhone |
+| iOS | 13.0 or newer; 15.0 with the NFC reader; CocoaPods or the Swift Package Manager | Builds; not yet run on an iPhone |
 | `camera` plugin | 0.11.1 to 0.12 (installed with the SDK) | 0.12 |
 
 No Material or Cupertino dependency: the screens are plain Flutter widgets,
@@ -118,7 +118,7 @@ complete code, then testing on a real phone and going live.
   [colours and fonts](doc/reference.md#your-colours-and-fonts),
   [errors](doc/reference.md#errors-shown-in-the-app),
   [headless use](doc/reference.md#headless-use)
-- [NFC chip reading](doc/nfc.md) (optional, off by default)
+- [NFC chip reading](doc/nfc.md) (optional: the `verifner_flutter_nfc` package)
 - [Security assessment](doc/security/masvs.md) (OWASP MASVS, MAS-L1)
 - [Changelog](./CHANGELOG.md)
 

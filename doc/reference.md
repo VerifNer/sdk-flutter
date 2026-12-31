@@ -30,7 +30,7 @@
 | `country` | `String?` | Niger | The issuing country picked at first, alpha-3 (`'SEN'`) or alpha-2 |
 | `countries` | `List<String>?` | every country | The countries the person may choose from. A passport is offered for each, an identity card only where VerifNer reads it (Niger, Mali, Burkina Faso, Senegal, Côte d'Ivoire, Ghana). With one country the picker is not shown |
 | `flags` | `String?` | `defaultFlagsUrl` | Base URL of the round flags (`<url>/sn.svg`, cdn.verifner.com by default), or `null` for the country code in a disc |
-| `nfc` | `NfcPolicy` | `.off` | After the document photos, read the document's chip over NFC and send it with them: `.optional` or `.required`. Needs the native reader turned on ([doc/nfc.md](nfc.md)). See [NFC chip reading](#nfc-chip-reading-optional) |
+| `nfc` | `NfcPolicy` | `.off` | After the document photos, read the document's chip over NFC and send it with them: `.optional` or `.required`. Needs the `verifner_flutter_nfc` package ([doc/nfc.md](nfc.md)). See [NFC chip reading](#nfc-chip-reading-optional) |
 | `showVerdict` | `bool` | `false` | Show the verdict (verified, in review, not confirmed), never its reasons. By default: « Vérification envoyée » |
 | `pickImage` | `Future<ImageFile?> Function()?` | | Offer the gallery for document photos (never the selfie). See [Gallery](#gallery) |
 | `onComplete` | `ValueChanged<VerificationResult?>?` | | `id`, `verdict`, `score`, `documentType`, `latency`, `createdAt`; or null when the photos went through but the answer was lost |
@@ -167,7 +167,8 @@ crops and compresses its own photos the same way.
 ## NFC chip reading (optional)
 
 Passports and ID cards with a chip carry a copy of their data signed by the
-issuing state. With the NFC reader turned on, add one parameter:
+issuing state. With the `verifner_flutter_nfc` package in the app, add one
+parameter:
 
 ```dart
 VerifNerFlow(/* … */ nfc: NfcPolicy.optional) // or NfcPolicy.required
@@ -195,9 +196,10 @@ The person's choice is not the decision: with `.optional`, your server or
 a Flux rule decides what a verification without `chip_authenticity` is
 worth.
 
-The reader is **off by default**: it is compiled only when the app asks for
-it. Turning it on (one line per platform, plus the iOS NFC capability),
-headless use and status are in [doc/nfc.md](nfc.md).
+The reader is a separate package, `verifner_flutter_nfc`: an app without it
+has no NFC library and no NFC permission. Adding it (plus a few platform
+lines and the iOS NFC capability), headless use and status are in
+[doc/nfc.md](nfc.md).
 
 ## Data and privacy
 

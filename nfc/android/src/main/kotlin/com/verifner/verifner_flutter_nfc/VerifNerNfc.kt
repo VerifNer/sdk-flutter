@@ -1,4 +1,4 @@
-package com.verifner.verifner_flutter
+package com.verifner.verifner_flutter_nfc
 
 import android.app.Activity
 import android.content.Context
@@ -15,14 +15,14 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * The Android side of `ChipReader` (lib/src/nfc/chip_reader.dart), the same
- * as the React Native SDK's VerifNerNfcModule. Waits for the document in
- * reader mode, so the system's own NFC handling (its sound and "new tag"
- * screen) stays out of the way, then reads the chip on a background thread.
- * The reader itself is [ChipReader]: the real one, or a stub when the app did
- * not turn NFC on. Never logs the key or the files.
+ * The Android side of verifner_flutter's `ChipReader`
+ * (lib/src/nfc/chip_reader.dart), the same as the React Native SDK's
+ * VerifNerNfcModule. Waits for the document in reader mode, so the system's
+ * own NFC handling (its sound and "new tag" screen) stays out of the way,
+ * then reads the chip on a background thread with [ChipReader]. Never logs
+ * the key or the files.
  */
-class VerifNerNfc(private val context: Context) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
+internal class VerifNerNfc(private val context: Context) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
     private var sink: EventChannel.EventSink? = null
@@ -37,7 +37,7 @@ class VerifNerNfc(private val context: Context) : MethodChannel.MethodCallHandle
     /** The `read` call waiting for a document, answered exactly once. Main thread only. */
     private var pending: MethodChannel.Result? = null
 
-    private fun adapter(): NfcAdapter? = if (ChipReader.AVAILABLE) NfcAdapter.getDefaultAdapter(context) else null
+    private fun adapter(): NfcAdapter? = NfcAdapter.getDefaultAdapter(context)
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
         sink = events

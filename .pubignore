@@ -25,3 +25,6 @@ doc/api/
 /AGENTS.md
 /tool/
 /example/integration_test/fixtures/
+
+# The verifner_flutter_nfc package, published on its own
+/nfc/

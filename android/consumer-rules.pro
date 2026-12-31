@@ -1,1 +1,1 @@
-# Nothing to keep: without the NFC reader the module has no reflective dependency.
+# Nothing to keep: the module has no reflective dependency (the NFC reader, which has, is verifner_flutter_nfc).

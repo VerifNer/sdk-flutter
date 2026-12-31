@@ -1,0 +1,101 @@
+name: Release verifner_flutter_nfc
+
+# The NFC reader package in nfc/, released on its own tags
+# (verifner_flutter_nfc-vX.Y.Z) so that release.yml's v* tags stay
+# verifner_flutter's. Usually tagged right after the verifner_flutter release
+# it goes with.
+on:
+  push:
+    tags: ['verifner_flutter_nfc-v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: nfc
+      - run: dart format --output=none --set-exit-if-changed .
+        working-directory: nfc
+      - run: flutter analyze --fatal-infos
+        working-directory: nfc
+      - run: flutter test
+        working-directory: nfc
+
+  github-release:
+    name: Create the GitHub Release from the changelog
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Fails when the tag does not match nfc/pubspec.yaml, the podspec and
+      # nfcReaderVersion, or nfc/CHANGELOG.md has no section for the version.
+      - name: Verify the tag, create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: nfc
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#verifner_flutter_nfc-v}"
+          PUB_VERSION=$(sed -n 's/^version: *//p' pubspec.yaml | tr -d '"'"'"' ')
+          if [ "$PUB_VERSION" != "$VERSION" ]; then
+            echo "nfc/pubspec.yaml has version $PUB_VERSION but the tag says $VERSION" >&2
+            exit 1
+          fi
+          if ! grep -qF "'$VERSION'" lib/verifner_flutter_nfc.dart; then
+            echo "nfc/lib/verifner_flutter_nfc.dart does not say $VERSION" >&2
+            exit 1
+          fi
+          if ! grep -qF "'$VERSION'" ios/verifner_flutter_nfc.podspec; then
+            echo "nfc/ios/verifner_flutter_nfc.podspec does not say $VERSION" >&2
+            exit 1
+          fi
+          awk -v ver="$VERSION" '
+            /^## / { f = (index($0, "## [" ver "]") == 1); next }
+            /^\[[^]]+\]: / { next }
+            f' CHANGELOG.md > /tmp/notes.md
+          if ! grep -q '[^[:space:]]' /tmp/notes.md; then
+            echo "Missing a nfc/CHANGELOG.md section for $VERSION." >&2
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists - nothing to do."
+            exit 0
+          fi
+          # The Latest badge belongs to verifner_flutter's releases.
+          FLAGS="--latest=false"
+          case "${VERSION%%+*}" in *-*) FLAGS="--prerelease --latest=false" ;; esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag $FLAGS \
+            --title "verifner_flutter_nfc $VERSION" --notes-file /tmp/notes.md
+
+  # pub.dev automated publishing for verifner_flutter_nfc (pub.dev -> the
+  # package -> Admin -> Automated publishing: GitHub Actions, repository
+  # VerifNer/flutter-sdk, tag pattern verifner_flutter_nfc-v{{version}},
+  # environment pub.dev). Its first version is published by hand from nfc/;
+  # the repository variable PUB_DEV_PUBLISHING_NFC=true turns this job on
+  # afterwards.
+  publish:
+    name: Publish to pub.dev
+    if: vars.PUB_DEV_PUBLISHING_NFC == 'true'
+    needs: [checks, github-release]
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+    with:
+      environment: pub.dev
+      working-directory: nfc
+      use-flutter: true

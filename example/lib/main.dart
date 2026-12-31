@@ -53,7 +53,8 @@ class _NafaState extends State<Nafa> {
   late final ServerFollower _server = ServerFollower(Api());
   Session? _session;
   Scenario? _scenario;
-  // The chip is read when the phone can (built with the reader, doc/nfc.md).
+  // The chip is read when the phone can and the app has
+  // verifner_flutter_nfc (example/README.md).
   NfcPolicy _nfc = NfcPolicy.optional;
   bool _devOpen = false;
   bool _starting = false;

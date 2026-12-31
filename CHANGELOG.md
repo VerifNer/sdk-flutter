@@ -7,6 +7,22 @@ any release may break).
 
 ## [Unreleased]
 
+### Changed
+
+- **The NFC chip reader is now its own package, `verifner_flutter_nfc`.**
+  Apps that read chips add it (`flutter pub add verifner_flutter_nfc`) and
+  remove `verifnerNfcEnabled=true` from `android/gradle.properties` and
+  `$VerifNerNfcEnabled = true` from `ios/Podfile`, which no longer do
+  anything; the platform set-up of `doc/nfc.md` (packaging lines, iOS 15,
+  capability, `Info.plist`) stays. Without the package, `ChipReader` answers
+  unavailable as it did with the reader off. The Dart API does not change.
+
+### Added
+
+- Swift Package Manager support on iOS, beside CocoaPods: apps that have
+  turned it on build the plugin through `ios/verifner_flutter/Package.swift`.
+  The iOS sources moved there; the podspec builds the same files.
+
 ## [0.1.0-alpha.2] - 2026-12-31
 
 ### Added

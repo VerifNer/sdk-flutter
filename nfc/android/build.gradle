@@ -1,0 +1,73 @@
+// The NFC chip reader of verifner_flutter (see ../../doc/nfc.md): JMRTD,
+// SCUBA and BouncyCastle, and the NFC permission, reach only the apps that
+// add this package.
+group = "com.verifner.verifner_flutter_nfc"
+version = "1.0-SNAPSHOT"
+
+buildscript {
+    ext.kotlin_version = "2.1.0"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // The app's own versions win; these only build the plugin alone.
+        classpath("com.android.tools.build:gradle:8.7.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: "com.android.library"
+// Kotlin is compiled by AGP itself when built-in Kotlin is on (AGP 9 with
+// `android.builtInKotlin` left true), else by the Kotlin plugin: AGP 8, as
+// in apps made with Flutter 3.27, and AGP 9 with the flag off, as Flutter's
+// own template still sets it. Applying it twice is harmless.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize(".")[0].toInteger()
+def builtInKotlin = agpMajor >= 9 &&
+        providers.gradleProperty("android.builtInKotlin").getOrElse("true").toBoolean()
+if (!builtInKotlin) {
+    pluginManager.apply("kotlin-android")
+}
+
+android {
+    namespace = "com.verifner.verifner_flutter_nfc"
+
+    compileSdk = 35
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        // IsoDep reader mode is reliable from Android 7, as verifner_flutter.
+        minSdk = 24
+        consumerProguardFiles "consumer-rules.pro"
+    }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    // ICAO 9303 on Android: BAC, PACE and secure messaging. LGPL-3.0, used as a library.
+    implementation("org.jmrtd:jmrtd:0.8.11")
+    implementation("net.sf.scuba:scuba-sc-android:0.1.2")
+    // PACE needs brainpool curves the platform's cut-down provider does not have.
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+}
