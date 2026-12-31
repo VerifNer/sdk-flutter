@@ -7,6 +7,8 @@ any release may break).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-31
+
 ### Changed
 
 - **The NFC chip reader is now its own package, `verifner_flutter_nfc`.**
@@ -113,6 +115,7 @@ id and a one-time client token, never a secret key.
   colours, the signed webhook updates the account, and a developer panel
   shows each step.
 
-[Unreleased]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.2...HEAD
+[Unreleased]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.3...HEAD
+[0.1.0-alpha.3]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/VerifNer/flutter-sdk/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/VerifNer/flutter-sdk/releases/tag/v0.1.0-alpha.1

@@ -4,7 +4,7 @@
 # screens open. The NFC chip reader is the verifner_flutter_nfc package.
 Pod::Spec.new do |s|
   s.name             = 'verifner_flutter'
-  s.version          = '0.1.0-alpha.2'
+  s.version          = '0.1.0-alpha.3'
   s.summary          = 'VerifNer identity verification: guided document and selfie capture.'
   s.description      = 'The native side of the VerifNer Flutter SDK: photo crop and scaling.'
   s.homepage         = 'https://verifner.com'

@@ -2,7 +2,7 @@ name: verifner_flutter
 description: >-
   Guided identity document and selfie capture for the VerifNer verification
   API. The app holds a one-time session token, never a secret key.
-version: 0.1.0-alpha.2
+version: 0.1.0-alpha.3
 homepage: https://docs.verifner.com
 repository: https://github.com/VerifNer/flutter-sdk
 issue_tracker: https://github.com/VerifNer/flutter-sdk/issues
