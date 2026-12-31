@@ -24,9 +24,14 @@ jobs:
         working-directory: example
       - run: dart pub get
         working-directory: example/server
+      # The analysis covers nfc/ too, so its dependencies must resolve.
+      - run: flutter pub get
+        working-directory: nfc
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test
+      - run: flutter test
+        working-directory: nfc
 
   github-release:
     name: Create the GitHub Release from the changelog
